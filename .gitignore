@@ -1,0 +1,5 @@
+.DS_Store
+.steam-ref/
+*.zip
+deploy/
+WebsiteInternationalFood.code-workspace

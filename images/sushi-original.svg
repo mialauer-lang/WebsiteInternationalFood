@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="0 0 1022 1022" class="sushi-platter" role="img" aria-label="Sushi platter">
+  <defs>
+    <clipPath id="sushi-clip-1"><ellipse cx="505.0" cy="575.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-2"><ellipse cx="500.0" cy="455.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-3"><ellipse cx="782.0" cy="546.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-4"><ellipse cx="878.0" cy="613.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-5"><ellipse cx="759.0" cy="608.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-6"><ellipse cx="734.0" cy="702.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-7"><ellipse cx="792.0" cy="824.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-8"><ellipse cx="672.0" cy="870.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-9"><ellipse cx="630.0" cy="809.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-10"><ellipse cx="536.0" cy="908.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-11"><ellipse cx="522.0" cy="800.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-12"><ellipse cx="431.0" cy="799.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-13"><ellipse cx="385.0" cy="924.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-14"><ellipse cx="291.0" cy="800.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-15"><ellipse cx="319.0" cy="750.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-16"><ellipse cx="217.0" cy="788.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-17"><ellipse cx="207.0" cy="683.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-18"><ellipse cx="242.0" cy="594.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-19"><ellipse cx="200.0" cy="534.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-20"><ellipse cx="102.0" cy="532.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-21"><ellipse cx="140.0" cy="492.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-22"><ellipse cx="200.0" cy="427.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-23"><ellipse cx="153.0" cy="408.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-24"><ellipse cx="137.0" cy="333.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-25"><ellipse cx="305.0" cy="323.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-26"><ellipse cx="227.0" cy="233.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-27"><ellipse cx="369.0" cy="214.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-28"><ellipse cx="325.0" cy="87.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-29"><ellipse cx="490.0" cy="176.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-30"><ellipse cx="496.0" cy="116.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-31"><ellipse cx="598.0" cy="204.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-32"><ellipse cx="633.0" cy="151.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-33"><ellipse cx="786.0" cy="179.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-34"><ellipse cx="726.0" cy="263.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-35"><ellipse cx="800.0" cy="271.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-36"><ellipse cx="896.0" cy="317.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-37"><ellipse cx="808.0" cy="370.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-38"><ellipse cx="781.0" cy="431.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-39"><ellipse cx="848.0" cy="476.0" rx="54" ry="44"/></clipPath>
+    <clipPath id="sushi-clip-40"><ellipse cx="902.0" cy="492.0" rx="54" ry="44"/></clipPath>
+  </defs>
+  <g class="sushi-piece" id="sushi-piece-1" data-order="1" clip-path="url(#sushi-clip-1)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-2" data-order="2" clip-path="url(#sushi-clip-2)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-3" data-order="3" clip-path="url(#sushi-clip-3)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-4" data-order="4" clip-path="url(#sushi-clip-4)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-5" data-order="5" clip-path="url(#sushi-clip-5)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-6" data-order="6" clip-path="url(#sushi-clip-6)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-7" data-order="7" clip-path="url(#sushi-clip-7)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-8" data-order="8" clip-path="url(#sushi-clip-8)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-9" data-order="9" clip-path="url(#sushi-clip-9)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-10" data-order="10" clip-path="url(#sushi-clip-10)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-11" data-order="11" clip-path="url(#sushi-clip-11)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-12" data-order="12" clip-path="url(#sushi-clip-12)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-13" data-order="13" clip-path="url(#sushi-clip-13)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-14" data-order="14" clip-path="url(#sushi-clip-14)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-15" data-order="15" clip-path="url(#sushi-clip-15)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-16" data-order="16" clip-path="url(#sushi-clip-16)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-17" data-order="17" clip-path="url(#sushi-clip-17)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-18" data-order="18" clip-path="url(#sushi-clip-18)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-19" data-order="19" clip-path="url(#sushi-clip-19)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-20" data-order="20" clip-path="url(#sushi-clip-20)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-21" data-order="21" clip-path="url(#sushi-clip-21)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-22" data-order="22" clip-path="url(#sushi-clip-22)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-23" data-order="23" clip-path="url(#sushi-clip-23)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-24" data-order="24" clip-path="url(#sushi-clip-24)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-25" data-order="25" clip-path="url(#sushi-clip-25)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-26" data-order="26" clip-path="url(#sushi-clip-26)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-27" data-order="27" clip-path="url(#sushi-clip-27)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-28" data-order="28" clip-path="url(#sushi-clip-28)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-29" data-order="29" clip-path="url(#sushi-clip-29)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-30" data-order="30" clip-path="url(#sushi-clip-30)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-31" data-order="31" clip-path="url(#sushi-clip-31)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-32" data-order="32" clip-path="url(#sushi-clip-32)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-33" data-order="33" clip-path="url(#sushi-clip-33)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-34" data-order="34" clip-path="url(#sushi-clip-34)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-35" data-order="35" clip-path="url(#sushi-clip-35)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-36" data-order="36" clip-path="url(#sushi-clip-36)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-37" data-order="37" clip-path="url(#sushi-clip-37)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-38" data-order="38" clip-path="url(#sushi-clip-38)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-39" data-order="39" clip-path="url(#sushi-clip-39)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+  <g class="sushi-piece" id="sushi-piece-40" data-order="40" clip-path="url(#sushi-clip-40)"><image xlink:href="images/sushi-original.png" width="1022" height="1022" preserveAspectRatio="xMidYMid meet"/></g>
+</svg>

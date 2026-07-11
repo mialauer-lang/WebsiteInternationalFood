@@ -1,0 +1,4396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>International Food</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,800&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  /* Cake Mono (the Figma design font). */
+  @font-face {
+    font-family: "Cake Mono";
+    src: local("Cake Mono"), local("CakeMono-Light"),
+         url("fonts/CakeMono-Light.woff2") format("woff2"),
+         url("fonts/CakeMono-Light.woff") format("woff");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Cake Mono";
+    src: local("Cake Mono"), local("CakeMono-Regular"),
+         url("fonts/CakeMono-Regular.woff2") format("woff2"),
+         url("fonts/CakeMono-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Cake Mono";
+    src: local("Cake Mono Bold"), local("CakeMono-Bold"),
+         url("fonts/CakeMono-Bold.woff2") format("woff2"),
+         url("fonts/CakeMono-Bold.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --yellow: #fff600;
+    --line: rgba(0, 0, 0, 0.85);
+    --mono: "Cake Mono", "Space Mono", "Courier New", monospace;
+    --serif: "Lora", Georgia, serif;
+    --text-heading: 35px;
+    --motion-fast: 200ms;
+    --motion-content: 400ms;
+    --motion-change: 450ms;
+    --motion-dish-enter: 850ms;
+    --motion-dish-dismiss: 950ms;
+    --motion-dish-reveal: 750ms;
+    --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-entrance-dish: 600ms;
+    --motion-entrance-dish-hold: 700ms;
+    --motion-entrance-year: 400ms;
+    --motion-entrance-year-stagger: 90ms;
+    --motion-entrance-pre-card-hold: 800ms;
+    --motion-entrance-card: 500ms;
+    --motion-entrance-bubble: 500ms;
+    --motion-entrance-bubble-delay: 1500ms;
+    --plate-left: 664px;
+    --plate-top: 337px;
+    --plate-width: 546px;
+    --plate-height: 551px;
+    --plate-size: 546px;
+    --color-page-bg: #000000;
+    --color-surface: #ffffff;
+    --color-accent-now: #fff600;
+    --leader: 1.3px dotted rgba(0, 0, 0, 0.85);
+    --leader-stage: 1.3px dotted rgba(255, 255, 255, 0.06);
+    --leading-body: 24px;
+    --pill-padding-y: 10px;
+    --pill-padding-x: 28px;
+    --pill-font-size: 40px;
+    --pill-border: 1.521px;
+    --pill-radius: 38px;
+    --pill-height: calc(var(--pill-padding-y) * 2 + var(--pill-font-size) + var(--pill-border) * 2);
+    --year-font-size: 38px;
+    --year-padding-y: 9px;
+    --year-padding-x: 29px;
+    --year-radius: 36px;
+    --card-left: 100px;
+    --card-top: 251px;
+    --card-height: 620px;
+    --years-row-top: 976px;
+    --years-row-height: 66.528px;
+    --switch-height: calc(var(--pill-height) * 0.88 - 2px);
+    --switch-width: calc(var(--switch-height) * 2.05);
+    --switch-knob: calc(var(--switch-height) - 6px);
+    --arrow-length: var(--switch-width);
+    --arrow-width: calc(var(--arrow-length) * 48 / 70);
+    --ease-standard: ease;
+    --ease-dish: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--mono);
+    overflow: hidden;
+  }
+
+  /* Viewport letterboxes and centers the scaled frame */
+  .viewport {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  /* The exact Figma frame: 1920 x 1080, centered and scaled to fit */
+  .frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1920px;
+    height: 1080px;
+    transform: translate(-50%, -50%) scale(1);
+    transform-origin: center center;
+    background: var(--black);
+  }
+
+  /* ---------- Recipe card: x100 y251 w342 h620 ---------- */
+  .card {
+    position: absolute;
+    left: var(--card-left);
+    top: var(--card-top);
+    width: 342px;
+    height: var(--card-height);
+    background: var(--white);
+    color: var(--black);
+    border: 0.707px solid var(--black);
+  }
+  .card .eyebrow {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 19px;
+    line-height: 1;
+  }
+  .card .title-recipe {
+    position: absolute;
+    top: 49px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    font-size: 35px;
+    line-height: 1;
+  }
+  .card .native {
+    position: absolute;
+    top: 92px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 19px;
+    line-height: 1;
+  }
+  .card .native:empty { display: none; }
+  .ing-list {
+    position: absolute;
+    top: 140px;
+    left: 16px;
+    right: 23px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5.18px;
+  }
+  .ing-list li {
+    position: relative;
+    font-size: 19px;
+    line-height: 24px;
+  }
+  /* Name is width-capped so long names wrap exactly like the Figma frame
+     (e.g. "Rice noodles (bánh phở)" breaks to two lines). */
+  .ing-list .name {
+    display: inline-block;
+    max-width: 212px;
+    vertical-align: top;
+    white-space: normal;
+  }
+  .ing-list .amt {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    white-space: nowrap;
+    text-align: right;
+  }
+  /* During receipt print: stable row layout, phased name → dots → amount */
+  .ing-list.is-typing li {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .ing-list.is-typing li.is-printing,
+  .ing-list.is-typing li.is-settled {
+    opacity: 1;
+  }
+  .ing-list.is-typing li.is-printing .amt {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    white-space: nowrap;
+  }
+  .ing-list.is-typing li.is-printing .amt.is-amt-ghost {
+    opacity: 0;
+    text-align: right;
+  }
+  .ing-list.is-typing li.is-printing.is-cursor-amt .amt {
+    right: auto;
+    text-align: left;
+  }
+  .ing-list.is-typing .receipt-cursor {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ing-list.is-typing li.is-printing.is-cursor-name .name::after,
+  .ing-list.is-typing li.is-printing.is-cursor-amt .amt::after {
+    content: "▮";
+    display: inline-block;
+    margin-left: 1px;
+    opacity: 0.65;
+    animation: receipt-cursor 0.85s ease-in-out infinite;
+  }
+  @keyframes receipt-cursor {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 0.2; }
+  }
+  /* The dotted leader is measured + positioned in JS so it always sits on the
+     last line of the name, between the name end and the amount. */
+  .ing-list .lead {
+    position: absolute;
+    height: 0;
+    border-top: 1.3px dotted var(--black);
+    pointer-events: none;
+  }
+  .optional {
+    position: absolute;
+    left: 17px;
+    top: 487px;
+    right: 17px;
+    font-size: 19px;
+    line-height: 27px;
+  }
+  .optional .opt-head { display: block; }
+  .optional .opt-hl {
+    font-family: "DM Sans", var(--mono);
+    font-weight: 800;
+    color: #ff4400;
+  }
+
+  /* On wide screens the wrapper disappears so plate + arrows keep their
+     exact frame-anchored absolute positions. */
+  .center { display: contents; }
+
+  /* ---------- Center plate: x664 y337 w546 h551 ---------- */
+  .plate {
+    position: absolute;
+    left: var(--plate-left);
+    top: var(--plate-top);
+    width: var(--plate-width);
+    height: var(--plate-height);
+    border-radius: 50%;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    display: grid;
+    place-items: center;
+    font-size: 220px;
+    transition: opacity 0.4s ease;
+  }
+  .plate-bg-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+  .plate.plate--pho {
+    overflow: visible;
+  }
+  .plate--pho .plate-media {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .plate--pho .plate-bg { z-index: 0; }
+  .plate--pho .plate-steam {
+    top: -78%;
+    height: 118%;
+  }
+
+  /* ---------- Fried Noodles wok effects ---------- */
+  .plate.plate--wok {
+    overflow: visible;
+  }
+  .plate--wok .plate-wok-settle {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .plate--wok .plate-media {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .plate--wok .plate-bg {
+    z-index: 0;
+  }
+  .plate--wok .plate-wok-settle.wok-swing-active {
+    animation: wok-swing 720ms cubic-bezier(0.34, 1.15, 0.64, 1) forwards;
+  }
+  @keyframes wok-swing {
+    0% { transform: rotate(0deg); }
+    26% { transform: rotate(4.5deg); }
+    52% { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+  }
+  .plate--wok .plate-steam {
+    top: -78%;
+    height: 118%;
+  }
+
+  /* ---------- Pasta heat haze ---------- */
+  .plate.plate--pasta {
+    overflow: visible;
+  }
+  .plate--pasta .plate-media {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .plate--pasta .plate-steam {
+    top: -72%;
+    height: 112%;
+  }
+
+  /* Shared canvas steam: soft radial-gradient puffs in front of the dish */
+  .plate-steam {
+    position: absolute;
+    left: 50%;
+    top: -78%;
+    width: 200%;
+    height: 118%;
+    transform: translateX(-50%);
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .plate-steam-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  /* ---------- Pizza oven steam + cheese shimmer + placement ---------- */
+  .plate.plate--pizza {
+    overflow: visible;
+  }
+  .plate--pizza .plate-pizza-settle {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .plate--pizza .plate-pizza-settle.pizza-settle-active {
+    animation: pizza-settle 680ms cubic-bezier(0.34, 1.12, 0.64, 1) forwards;
+  }
+  @keyframes pizza-settle {
+    0% { transform: rotate(0deg); }
+    32% { transform: rotate(-3.8deg); }
+    62% { transform: rotate(1.6deg); }
+    100% { transform: rotate(0deg); }
+  }
+  .plate--pizza .plate-media {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .plate--pizza .plate-bg { z-index: 0; }
+  .plate--pizza .plate-steam {
+    top: -78%;
+    height: 116%;
+  }
+
+  /* Shared wave heat shimmer (Pho + Pizza 2020) */
+  .plate-heat-shimmer {
+    z-index: 2;
+    filter: url(#plate-heat-shimmer);
+    -webkit-filter: url(#plate-heat-shimmer);
+    opacity: 0.92;
+    will-change: filter;
+    transform: translateZ(0);
+  }
+
+  /* ---------- Gyros grill smoke + plate settle ---------- */
+  .plate.plate--gyros {
+    overflow: visible;
+  }
+  .plate--gyros .plate-gyros-settle {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .plate--gyros .plate-gyros-settle.gyros-settle-active {
+    animation: gyros-settle 920ms cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+  }
+  @keyframes gyros-settle {
+    0% { transform: rotate(0deg); }
+    26% { transform: rotate(-3.2deg); }
+    54% { transform: rotate(1.8deg); }
+    78% { transform: rotate(-0.7deg); }
+    100% { transform: rotate(0deg); }
+  }
+  .plate--gyros .plate-media {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .plate--gyros .plate-bg {
+    z-index: 0;
+  }
+  .plate--gyros.is-cropped-bottom .plate-bg {
+    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 88.5%);
+    mask-image: linear-gradient(to bottom, #000 88%, transparent 88.5%);
+  }
+  .plate--gyros .plate-steam {
+    top: -72%;
+    height: 112%;
+  }
+  .plate.plate--default {
+    overflow: visible;
+  }
+  .plate--default .plate-steam {
+    top: -72%;
+    height: 110%;
+  }
+  .plate--default .plate-media {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  /* ---------- Sushi plate (img-based — reliable on black stage) ---------- */
+  .plate.plate--sushi {
+    overflow: hidden;
+    background: none;
+  }
+  .plate--sushi .plate-media {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  .plate--sushi .plate-img,
+  .plate--sushi .plate-sushi-host,
+  .plate--sushi .plate-sushi-settle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+  .plate--sushi .plate-sushi-settle {
+    transform-origin: center center;
+    will-change: transform;
+  }
+  .plate--sushi .plate-sushi-settle.sushi-settle-active {
+    animation: sushi-settle 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* Transform-only: the plate entrance already fades the dish in,
+     so the settle must not re-animate opacity (would look doubled). */
+  @keyframes sushi-settle {
+    from { transform: translate(-50%, calc(-50% + 10px)) scale(0.965); }
+    to   { transform: translate(-50%, -50%) scale(1); }
+  }
+  .plate--sushi .plate-img {
+    object-fit: cover;
+    object-position: center center;
+    width: 100%;
+    height: 100%;
+  }
+  .plate--sushi.is-sharpened .plate-img,
+  .plate--sushi.is-sharpened .plate-sushi-svg {
+    filter: url(#sushi-sharpen);
+    -webkit-filter: url(#sushi-sharpen);
+  }
+  .plate--sushi.is-shifted .plate-img {
+    object-position: calc(50% + var(--sushi-shift-x, 0px)) calc(50% + var(--sushi-shift-y, 0px));
+  }
+  .plate--sushi.is-shifted .plate-sushi-svg {
+    transform: translate(var(--sushi-shift-x, 0px), var(--sushi-shift-y, 0px));
+  }
+  .plate--gyros.is-sharpened .plate-bg {
+    filter: url(#sushi-sharpen);
+    -webkit-filter: url(#sushi-sharpen);
+  }
+  .plate--sushi .plate-sushi-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .plate--sushi .sushi-piece {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center center;
+    will-change: opacity, transform;
+  }
+  @keyframes sushi-piece-in {
+    from {
+      opacity: 0;
+      transform: translateY(15px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  .plate--sushi.is-sushi-animating .sushi-piece.is-visible {
+    animation: sushi-piece-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .svg-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  .plate.placeholder {
+    background: radial-gradient(circle at 50% 42%, #242424 0%, #0e0e0e 72%);
+  }
+
+  /* ---------- Nav arrows: equal gap to plate, vertically centered on plate ---------- */
+  .arrow {
+    position: absolute;
+    top: calc(var(--plate-top) + (var(--plate-height) - var(--arrow-length)) / 2);
+    width: var(--arrow-width);
+    height: var(--arrow-length);
+    background: none;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0.9;
+  }
+  .arrow:hover { opacity: 1; transform: scale(1.12); }
+  .arrow svg { width: var(--arrow-width); height: var(--arrow-length); }
+  .arrow.prev {
+    left: calc(var(--plate-left) - var(--arrow-width) - 12px);
+    top: calc(var(--plate-top) + (var(--plate-height) - var(--arrow-length)) / 2 - 2px);
+  }
+  .arrow.next {
+    left: calc(var(--plate-left) + var(--plate-width) + 17px);
+    top: calc(var(--plate-top) + (var(--plate-height) - var(--arrow-length)) / 2 + 1px);
+  }
+
+  /* ---------- Dish indicator dots: rounded rectangles centered under the plate ---------- */
+  .dish-dots {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(var(--plate-top) + var(--plate-height) - 18px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    pointer-events: none;
+  }
+  .dish-dots .dish-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.35);
+    transition:
+      width var(--motion-change) var(--ease-standard),
+      background var(--motion-change) var(--ease-standard);
+  }
+  .dish-dots .dish-dot.active {
+    width: 34px;
+    background: var(--white);
+  }
+
+  /* ---------- Info bubble: x1199 y30 w689 h494 ---------- */
+  .bubble {
+    position: absolute;
+    left: 1199px;
+    top: 30px;
+    width: 689px;
+    height: 494px;
+    color: var(--black);
+    overflow: visible;
+    transform-origin: left bottom;
+  }
+  /* exact Figma vector shape (white fill + black stroke) behind the text */
+  .bubble-shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bubble > .greet,
+  .bubble > .stats,
+  .bubble > .note { z-index: 1; }
+  .bubble .greet {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .bubble .greet .greet-titles {
+    display: inline-block;
+    text-align: left;
+  }
+  .bubble .greet .greet-native {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: 35px;
+    line-height: 1;
+    padding-bottom: 2px;
+    border-bottom: 1.75px solid var(--black);
+  }
+  .bubble .greet .greet-en {
+    display: block;
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1;
+    margin-top: 10px;
+  }
+  .stats {
+    position: absolute;
+    top: 166px;
+    left: 62px;
+    width: 621px;
+    display: grid;
+    grid-template-columns: 282px 282px;
+    column-gap: 52px;
+    grid-auto-rows: 81px;
+    align-items: start;
+  }
+  .stat {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    column-gap: 18px;
+    align-items: start;
+    font-size: 19px;
+    line-height: 1.32;
+    min-width: 0;
+  }
+  .stat-lines {
+    display: block;
+    min-width: 0;
+  }
+  .stat-line {
+    display: block;
+    white-space: nowrap;
+  }
+  .stat-line--wrap {
+    white-space: normal;
+  }
+  .stats.is-typing .stat-line.is-stat-typing::after,
+  .bubble.is-typing .is-bubble-typing::after {
+    content: "▮";
+    display: inline-block;
+    margin-left: 1px;
+    opacity: 0.65;
+    animation: receipt-cursor 0.85s ease-in-out infinite;
+  }
+  .stat-icon { display: block; align-self: start; }
+  .bubble .note {
+    position: absolute;
+    top: 372px;
+    left: 116px;
+    width: 485px;
+    padding-right: 28px;
+    box-sizing: border-box;
+    text-align: left;
+    font-size: 19px;
+    line-height: 1.32;
+  }
+  .note-line {
+    display: block;
+  }
+
+  /* ---------- Language toggle: left under recipe, top-aligned with year row ---------- */
+  .lang-toggle-group {
+    position: absolute;
+    left: var(--card-left);
+    top: var(--years-row-top);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+  }
+  .switch {
+    position: relative;
+    margin-left: -1px;
+    width: var(--switch-width);
+    height: var(--switch-height);
+    box-sizing: border-box;
+    border-radius: calc(var(--pill-radius) * 0.88);
+    background: transparent;
+    border: 3px solid var(--white);
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: var(--switch-knob);
+    height: var(--switch-knob);
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--white);
+    transition: left 0.25s ease;
+  }
+  .switch[aria-pressed="true"]::after {
+    left: calc(100% - var(--switch-knob));
+  }
+  .lang-label {
+    margin-top: 6px;
+    margin-left: 7px;
+    font-family: var(--mono);
+    font-size: 19px;
+    line-height: 1;
+    color: #cfcfcf;
+    white-space: nowrap;
+  }
+
+  /* ---------- Years: Frame 26 w591.696 h66.528, centered, top 976 ---------- */
+  .years-bar {
+    position: absolute;
+    top: var(--years-row-top);
+    left: 50%;
+    transform: translateX(-50%);
+    height: var(--years-row-height);
+  }
+  .years {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 50px;
+    height: 100%;
+  }
+  .year {
+    font-family: var(--mono);
+    background: var(--white);
+    color: var(--black);
+    border: var(--pill-border) solid var(--black);
+    border-radius: var(--year-radius);
+    padding: var(--year-padding-y) var(--year-padding-x);
+    font-size: var(--year-font-size);
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .year:hover { transform: translateY(-2px); }
+  .year.active {
+    background: var(--yellow);
+  }
+  .landing-year-spacer {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .fade { animation: fade 0.45s ease; }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .plate.fade { animation: fadeplain 0.45s ease; }
+  @keyframes fadeplain { from { opacity: 0; } to { opacity: 1; } }
+
+  /* =====================================================================
+     RESPONSIVE REFLOW
+     Below 900px (or portrait phones) the exact 1920x1080 frame would be
+     unreadably tiny, so we drop the absolute layout and let everything
+     stack in normal flow.
+     ===================================================================== */
+  @media (max-width: 900px) {
+    :root {
+      --pill-font-size: 26px;
+      --pill-padding-x: 18px;
+      --pill-radius: 26px;
+    }
+    body { overflow: auto; }
+    .viewport {
+      position: static;
+      display: block;
+      min-height: 100vh;
+    }
+    .frame {
+      position: static;
+      top: auto;
+      left: auto;
+      width: 100%;
+      height: auto;
+      transform: none !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      padding: 28px 16px 56px;
+    }
+
+    /* generic reset of the absolutely placed children */
+    .card, .center, .plate, .arrow,
+    .card .eyebrow, .card .title-recipe, .card .native,
+    .ing-list, .optional,
+    .bubble, .bubble .greet, .stats, .bubble .note,
+    .controls-row, .lang-toggle-group, .years-bar, .switch, .lang-label, .years,
+    .landing .years-bar, .landing .years {
+      position: static;
+      transform: none;
+    }
+
+    .center {
+      order: 2;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 460px;
+    }
+    .dish-dots {
+      position: static;
+      transform: none;
+      order: 3;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .plate {
+      width: min(72vw, 340px);
+      height: auto;
+      aspect-ratio: 546 / 551;
+      font-size: clamp(90px, 26vw, 150px);
+    }
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--arrow-width);
+      height: var(--arrow-length);
+    }
+    .arrow svg { width: var(--arrow-width); height: var(--arrow-length); }
+    .arrow.prev { left: 0; }
+    .arrow.next { left: auto; right: 0; }
+
+    .card {
+      order: 3;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      padding: 22px 20px 26px;
+    }
+    .card .eyebrow, .card .title-recipe, .card .native { width: 100%; }
+    .card .title-recipe { margin-top: 6px; }
+    .card .native { margin-top: 6px; }
+    .ing-list { margin-top: 18px; }
+    .optional { margin-top: 18px; }
+
+    .bubble {
+      order: 4;
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 16px;
+      padding: 26px 22px 30px;
+      transform-origin: left bottom;
+    }
+    .bubble-shape { display: none; }
+    .bubble .greet { margin-bottom: 22px; }
+    .stats {
+      width: 100%;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: auto;
+      column-gap: 16px;
+      row-gap: 22px;
+    }
+    .bubble .note {
+      position: static;
+      transform: none;
+      width: 100%;
+      max-width: none;
+      margin: 24px 0 0;
+      text-align: left;
+    }
+
+    .controls-row {
+      order: 6;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(14px, 5vw, 24px);
+      width: 100%;
+    }
+    .lang-toggle-group {
+      order: unset;
+      position: relative;
+      width: auto;
+      max-width: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .lang-label {
+      margin-top: 8px;
+      margin-left: 7px;
+      font-size: 19px;
+      line-height: 1;
+    }
+    .switch {
+      position: relative;
+      margin-left: -1px;
+      width: var(--switch-width);
+      height: var(--switch-height);
+      border-radius: calc(var(--pill-radius) * 0.88);
+    }
+
+    .years-bar {
+      order: unset;
+      display: block;
+      width: auto;
+    }
+    .years {
+      display: flex;
+      justify-content: center;
+      width: auto;
+      height: auto;
+      gap: clamp(14px, 5vw, 36px);
+      flex-wrap: wrap;
+    }
+    .year {
+      font-size: 24px;
+      padding: 9px 29px;
+      border-radius: 24px;
+    }
+    .year.active {
+      background: var(--yellow);
+    }
+    .landing-tap {
+      padding-block: 9px;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .stats { grid-template-columns: 1fr; row-gap: 16px; }
+  }
+
+  /* ---------- Landing / attract screen ---------- */
+  .landing {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    background: var(--color-page-bg);
+    transition: opacity var(--motion-change) var(--ease-standard);
+    overflow: hidden;
+  }
+  .landing.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .landing-leaders {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .landing-plate {
+    --landing-plate-scale: 0.85;
+    position: absolute;
+    width: calc(var(--plate-width) * var(--landing-plate-scale) + 2px);
+    height: calc(var(--plate-height) * var(--landing-plate-scale) + 2px);
+    left: calc(var(--plate-left) + (var(--plate-width) * (1 - var(--landing-plate-scale)) / 2) + 2px);
+    top: calc(var(--plate-top) + (var(--plate-height) * (1 - var(--landing-plate-scale)) / 2) - 10px);
+    border-radius: 50%;
+    background: var(--color-surface);
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .landing-appetit {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.15;
+    color: var(--color-page-bg);
+    text-align: center;
+    white-space: nowrap;
+    padding: 0 24px;
+    transform: translateY(-4px);
+    opacity: 0;
+    transition: opacity var(--motion-content) var(--ease-standard);
+  }
+  .landing-appetit.is-visible {
+    opacity: 1;
+  }
+  .landing-focus {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .landing-question {
+    position: absolute;
+    left: 50%;
+    top: 120px;
+    transform: translateX(-50%) rotate(-1deg);
+    font-family: var(--mono), var(--serif), sans-serif;
+    font-weight: 400;
+    font-size: var(--year-font-size);
+    line-height: 1.15;
+    color: var(--color-surface);
+    text-align: left;
+    width: min(920px, calc(100% - 80px));
+    max-width: min(920px, calc(100% - 80px));
+    padding: 0 40px;
+    box-sizing: border-box;
+    min-height: 2.4em;
+    text-wrap: pretty;
+    opacity: 0;
+    transition: opacity var(--motion-content) var(--ease-standard);
+  }
+  .landing-question.is-visible {
+    opacity: 1;
+  }
+  .landing-question.is-single-line {
+    white-space: nowrap;
+  }
+  .landing-tap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    padding-block: 0;
+    padding-inline: var(--year-padding-x);
+    box-sizing: border-box;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--motion-content) var(--ease-standard),
+      transform 0.2s ease,
+      background 0.2s ease;
+  }
+  .landing-tap.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .app-content {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-change) var(--ease-standard);
+  }
+  .app-content.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .app-content.is-visible.is-entrance {
+    transition: none;
+  }
+
+  /* Entrance sequence — calm ease-out, strict phase order (see runEntranceSequence) */
+  .app-content.is-entrance .plate {
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity var(--motion-entrance-dish) var(--ease-entrance),
+      transform var(--motion-entrance-dish) var(--ease-entrance);
+  }
+  .app-content.is-entrance.is-enter-plate .plate {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .app-content.is-entrance-full .arrow,
+  .app-content.is-entrance-full .dish-dots,
+  .app-content.is-entrance-full .switch,
+  .app-content.is-entrance-full .lang-label,
+  .app-content.is-entrance-full .years {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .app-content.is-entrance-full .arrow,
+  .app-content.is-entrance-full .dish-dots,
+  .app-content.is-entrance-full .switch,
+  .app-content.is-entrance-full .lang-label {
+    opacity: 0;
+    transition: opacity var(--motion-entrance-year) var(--ease-entrance);
+  }
+  .app-content.is-entrance-full.is-enter-years .arrow,
+  .app-content.is-entrance-full.is-enter-years .years {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .app-content.is-entrance-full.is-enter-years .dish-dots {
+    visibility: visible;
+    opacity: 1;
+  }
+  .app-content.is-entrance-full.is-enter-years .arrow {
+    opacity: 0.9;
+    pointer-events: auto;
+  }
+  .app-content.is-entrance-full.is-enter-years .switch,
+  .app-content.is-entrance-full.is-enter-years .lang-label {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .app-content.is-entrance-full .years .year {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition:
+      opacity var(--motion-entrance-year) var(--ease-entrance),
+      transform var(--motion-entrance-year) var(--ease-entrance);
+  }
+  .app-content.is-entrance-full .years .year:nth-child(1) {
+    transition-delay: 0ms;
+  }
+  .app-content.is-entrance-full .years .year:nth-child(2) {
+    transition-delay: var(--motion-entrance-year-stagger);
+  }
+  .app-content.is-entrance-full .years .year:nth-child(3) {
+    transition-delay: calc(var(--motion-entrance-year-stagger) * 2);
+  }
+  .app-content.is-entrance-full.is-enter-years .years .year {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  /* Year pills stay clickable during recipe / bubble entrance animations */
+  .app-content.is-entrance .years-bar,
+  .app-content.is-entrance .years,
+  .app-content.is-entrance .years .year {
+    pointer-events: auto;
+  }
+  .app-content.is-entrance .card {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-24px);
+    transition:
+      opacity var(--motion-entrance-card) var(--ease-entrance),
+      transform var(--motion-entrance-card) var(--ease-entrance),
+      visibility 0s linear var(--motion-entrance-card);
+  }
+  .app-content.is-entrance.is-enter-card .card {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+    transition:
+      opacity var(--motion-entrance-card) var(--ease-entrance),
+      transform var(--motion-entrance-card) var(--ease-entrance),
+      visibility 0s linear 0s;
+  }
+  .app-content.is-entrance .bubble {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.92);
+    transition:
+      opacity var(--motion-entrance-bubble) var(--ease-entrance),
+      transform var(--motion-entrance-bubble) var(--ease-entrance),
+      visibility 0s linear var(--motion-entrance-bubble);
+  }
+  .app-content.is-entrance.is-enter-bubble .bubble {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+    transition:
+      opacity var(--motion-entrance-bubble) var(--ease-entrance),
+      transform var(--motion-entrance-bubble) var(--ease-entrance),
+      visibility 0s linear 0s;
+  }
+  .app-content.is-entrance-reset .plate,
+  .app-content.is-entrance-reset .card,
+  .app-content.is-entrance-reset .bubble,
+  .app-content.is-entrance-reset .years,
+  .app-content.is-entrance-reset .years .year,
+  .app-content.is-entrance-reset .arrow,
+  .app-content.is-entrance-reset .dish-dots,
+  .app-content.is-entrance-reset .lang-toggle-group,
+  .app-content.is-entrance-reset .switch,
+  .app-content.is-entrance-reset .lang-label {
+    transition: none !important;
+  }
+  .app-content.is-settled .plate {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity var(--motion-content) ease;
+  }
+  .app-content.is-settled .card {
+    opacity: 1;
+    transform: none;
+  }
+  .app-content.is-settled .bubble {
+    opacity: 1;
+    transform: scale(1);
+  }
+  /* Keep an already-revealed bubble in place while toggling germanized/original */
+  .app-content.is-bubble-locked .bubble {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+  .app-content.is-settled .years .year {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- Arduino serial connect ---------- */
+  .serial-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.92);
+    transition: opacity var(--motion-content) var(--ease-standard);
+  }
+  .serial-overlay.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .serial-panel {
+    width: min(420px, calc(100vw - 48px));
+    padding: 36px 32px 32px;
+    border: 2px solid var(--white);
+    background: var(--black);
+    text-align: center;
+  }
+  .serial-title {
+    font-family: var(--mono);
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .serial-hint {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.45;
+    color: #cfcfcf;
+    margin-bottom: 28px;
+  }
+  .serial-hint code {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #aaa;
+    word-break: break-all;
+  }
+  .serial-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .serial-btn {
+    font-family: var(--mono);
+    font-size: 18px;
+    line-height: 1;
+    padding: 14px 32px;
+    border-radius: 38px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .serial-btn:hover { transform: translateY(-2px); }
+  .serial-btn--primary {
+    background: var(--yellow);
+    color: var(--black);
+    border: 2px solid var(--black);
+  }
+  .serial-btn--ghost {
+    background: transparent;
+    color: #888;
+    border: none;
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+  .serial-btn--ghost:hover {
+    color: var(--white);
+    transform: none;
+  }
+  .serial-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .serial-status {
+    margin-top: 20px;
+    min-height: 1.4em;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--yellow);
+  }
+  .serial-status.is-error { color: #ff6b6b; }
+  .serial-badge {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 90;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    border-radius: 999px;
+    padding: 6px 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-fast) var(--ease-standard);
+  }
+  .serial-badge.is-visible {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .landing, .app-content, .landing-question, .landing-appetit, .landing-tap,
+    .app-content.is-entrance .plate,
+    .app-content.is-entrance .card,
+    .app-content.is-entrance .bubble,
+    .app-content.is-entrance-full .years .year {
+      transition: none !important;
+    }
+    .app-content.is-entrance .plate,
+    .app-content.is-entrance.is-enter-plate .plate,
+    .app-content.is-entrance .card,
+    .app-content.is-entrance.is-enter-card .card,
+    .app-content.is-entrance .bubble,
+    .app-content.is-entrance.is-enter-bubble .bubble,
+    .app-content.is-entrance-full .years .year,
+    .app-content.is-entrance-full.is-enter-years .years .year {
+      transition: none !important;
+    }
+    .plate--pizza .plate-pizza-settle.pizza-settle-active { animation: none; }
+    .plate--gyros .plate-gyros-settle.gyros-settle-active { animation: none; }
+    .plate--sushi .plate-sushi-settle.sushi-settle-active { animation: none; }
+    .plate--sushi .sushi-piece {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .stats.is-typing .stat-line.is-stat-typing::after,
+    .bubble.is-typing .is-bubble-typing::after { animation: none; }
+    .ing-list.is-typing li.is-printing.is-cursor-name .name::after,
+    .ing-list.is-typing li.is-printing.is-cursor-amt .amt::after { animation: none; }
+    .ing-list.is-typing li { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="serial-overlay" id="serial-overlay">
+    <div class="serial-panel">
+      <p class="serial-title">Arduino verbinden</p>
+      <p class="serial-hint">Wähle den seriellen Port deines Arduino (115200&nbsp;Baud). Touchpads senden JSON, z.&nbsp;B.<br><code>{"event":"start","touched":true}</code> oder <code>{"event":"year_2000","touched":true}</code>.<br>Das mittlere Pad (Start / 2000) nutzt <code>start</code>, <code>year_2000</code> oder <code>center_tap</code> — die Seite erkennt automatisch Landing vs. Hauptansicht.</p>
+      <div class="serial-actions">
+        <button type="button" class="serial-btn serial-btn--primary" id="serial-connect">Verbinden</button>
+        <button type="button" class="serial-btn serial-btn--ghost" id="serial-skip">Ohne Arduino fortfahren</button>
+      </div>
+      <p class="serial-status" id="serial-status" aria-live="polite"></p>
+    </div>
+  </div>
+  <span class="serial-badge" id="serial-badge" aria-hidden="true">Arduino verbunden</span>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="plate-heat-shimmer" filterUnits="objectBoundingBox" x="-0.08" y="-0.08" width="1.16" height="1.16" color-interpolation-filters="sRGB">
+        <feTurbulence id="plate-heat-turb-slow" type="turbulence" baseFrequency="0.0025 0.009" numOctaves="2" seed="11" result="noiseSlow"/>
+        <feTurbulence id="plate-heat-turb-fast" type="turbulence" baseFrequency="0.006 0.016" numOctaves="1" seed="23" result="noiseFast"/>
+        <feComposite in="noiseSlow" in2="noiseFast" operator="arithmetic" k1="0" k2="0.78" k3="0.22" k4="0" result="combinedNoise"/>
+        <feGaussianBlur in="combinedNoise" stdDeviation="0.04" result="softNoise"/>
+        <feOffset id="plate-heat-offset" in="softNoise" dx="0" dy="0" result="shiftedNoise"/>
+        <feDisplacementMap id="plate-heat-displacement" in="SourceGraphic" in2="shiftedNoise" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="sushi-sharpen" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="ussBlur"/>
+        <feComposite in="SourceGraphic" in2="ussBlur" operator="arithmetic" k1="0" k2="1.4" k3="-0.4" k4="0"/>
+      </filter>
+    </defs>
+  </svg>
+  <div class="viewport">
+    <div class="frame" id="frame">
+      <div class="landing" id="landing">
+        <svg class="landing-leaders" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="landing-leader-pattern" width="1920" height="24" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="22.35" x2="1920" y2="22.35" stroke="rgba(255,255,255,0.06)" stroke-width="1.3" stroke-dasharray="1.3 5.2"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#landing-leader-pattern)"/>
+        </svg>
+        <div class="landing-plate" aria-hidden="true"><span class="landing-appetit" id="landing-appetit"></span></div>
+        <div class="landing-focus">
+          <p class="landing-question" id="landing-question" aria-live="polite"></p>
+          <div class="years-bar">
+            <div class="years">
+              <span class="year landing-year-spacer" aria-hidden="true">1980</span>
+              <button type="button" class="year landing-tap active" id="landing-tap" data-event="start">Start</button>
+              <span class="year landing-year-spacer" aria-hidden="true">2020</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-content" id="app-content" aria-hidden="true">
+
+      <!-- Recipe card -->
+      <section class="card" id="card" aria-live="polite">
+        <span class="eyebrow" id="card-eyebrow">original</span>
+        <div class="title-recipe" id="card-title">Pho</div>
+        <span class="native" id="card-native">(phở)</span>
+        <ul class="ing-list" id="ing-list"></ul>
+        <div class="optional" id="optional"></div>
+      </section>
+
+      <!-- Plate + arrows -->
+      <div class="center">
+        <button class="arrow prev" id="prev" aria-label="Previous dish">
+          <svg viewBox="0 0 48 70" fill="none" aria-hidden="true">
+            <path d="M40 6 12 35l28 29" stroke="currentColor" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/>
+          </svg>
+        </button>
+        <div class="plate" id="plate" role="img" aria-label="Dish photo"></div>
+        <button class="arrow next" id="next" aria-label="Next dish">
+          <svg viewBox="0 0 48 70" fill="none" aria-hidden="true">
+            <path d="M8 6l28 29-28 29" stroke="currentColor" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/>
+          </svg>
+        </button>
+        <div class="dish-dots" id="dish-dots" aria-hidden="true"></div>
+      </div>
+
+      <!-- Info bubble -->
+      <aside class="bubble" id="bubble">
+        <svg class="bubble-shape" viewBox="0 0 689 498" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M52.0446 420.61L48.3301 443.756L39.8398 468.886L72.2091 443.756L143.233 488H516.44L665.061 384.238L684.164 171.296L537.666 10H168.704L4.16406 208.329L52.0446 420.61Z" fill="white" stroke="black" stroke-width="4"/>
+        </svg>
+        <div class="greet">
+          <div class="greet-titles" id="greet-titles">
+            <span class="greet-native" id="greet-native">Chúc ngon miệng</span>
+            <span class="greet-en" id="greet-en">Enjoy your meal</span>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <p class="note" id="note"></p>
+      </aside>
+
+      <!-- Bottom controls: toggle + years -->
+      <div class="controls-row">
+        <div class="lang-toggle-group">
+          <button class="switch" id="lang-toggle" aria-pressed="false" aria-label="Toggle original language"></button>
+          <span class="lang-label" id="lang-label">Original</span>
+        </div>
+        <div class="years-bar" id="years-bar">
+          <div class="years" id="years">
+            <button class="year" data-year="1980" data-event="year_1980">1980</button>
+            <button class="year active" data-year="2000" data-event="year_2000">2000</button>
+            <button class="year" data-year="2020" data-event="year_2020">2020</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Exact icons taken from the Figma board (native viewBoxes / sizes).
+    const ICONS = {
+      people: '<svg class="stat-icon" width="31" height="23" viewBox="83.164 166 31 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M107.749 177.234C109.381 177.234 110.793 175.108 110.793 172.34C110.793 169.605 109.374 167.578 107.749 167.578C106.116 167.578 104.697 169.649 104.697 172.362C104.697 175.108 106.108 177.234 107.749 177.234ZM102.621 187.489H112.861C113.669 187.489 114.158 186.935 114.158 186.016C114.158 183.159 111.701 179.217 107.741 179.217C103.781 179.217 101.324 183.159 101.324 186.016C101.324 186.935 101.805 187.489 102.621 187.489Z" fill="black" fill-opacity="0.85"/><path d="M94.0572 188.993H104.296C105.769 188.993 106.639 187.675 106.639 186.014C106.639 182.294 103.701 177.709 99.1769 177.709C94.6524 177.709 91.7148 182.294 91.7148 186.014C91.7148 187.675 92.5847 188.993 94.0572 188.993Z" fill="white"/><path d="M99.1899 177.234C100.823 177.234 102.234 175.108 102.234 172.34C102.234 169.605 100.815 167.578 99.1899 167.578C97.5572 167.578 96.138 169.649 96.138 172.362C96.138 175.108 97.5496 177.234 99.1899 177.234ZM94.0627 187.489H104.302C105.118 187.489 105.599 186.935 105.599 186.016C105.599 183.159 103.142 179.217 99.1823 179.217C95.2301 179.217 92.7656 183.159 92.7656 186.016C92.7656 186.935 93.2539 187.489 94.0627 187.489Z" fill="black" fill-opacity="0.85"/><path d="M85.4986 188.993H95.7302C97.2104 188.993 98.0802 187.675 98.0802 186.014C98.0802 182.294 95.1351 177.709 90.6182 177.709C86.0937 177.709 83.1562 182.294 83.1562 186.014C83.1562 187.675 84.0184 188.993 85.4986 188.993Z" fill="white"/><path d="M90.6196 177.234C92.2601 177.234 93.6715 175.108 93.6715 172.34C93.6715 169.605 92.2524 167.578 90.6196 167.578C88.9868 167.578 87.5677 169.649 87.5677 172.362C87.5677 175.108 88.9868 177.234 90.6196 177.234ZM85.5 187.489H95.7316C96.548 187.489 97.0363 186.935 97.0363 186.016C97.0363 183.159 94.5718 179.217 90.6196 179.217C86.6597 179.217 84.1953 183.159 84.1953 186.016C84.1953 186.935 84.6836 187.489 85.5 187.489Z" fill="black" fill-opacity="0.85"/></svg>',
+      store: '<svg class="stat-icon" width="27.5" height="23.5" viewBox="396.5 170.5 27.5 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M410.164 191.376H401.164V185.542H410.164V191.376ZM423.664 185.542V182.626L422.164 175.334H398.164L396.664 182.626V185.542H398.164V194.292H413.164V185.542H419.164V194.292H422.164V185.542H423.664ZM422.164 170.959H398.164V173.876H422.164V170.959Z" fill="black"/></svg>',
+      passport: '<svg class="stat-icon" width="22.74" height="27.44" viewBox="86.848 247.746 22.74 27.44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M89.6897 247.746C88.9359 247.746 88.213 248.035 87.6801 248.55C87.1471 249.064 86.8477 249.762 86.8477 250.49V272.442C86.8477 273.17 87.1471 273.868 87.6801 274.382C88.213 274.897 88.9359 275.186 89.6897 275.186H106.742C107.495 275.186 108.218 274.897 108.751 274.382C109.284 273.868 109.584 273.17 109.584 272.442V250.49C109.584 249.762 109.284 249.064 108.751 248.55C108.218 248.035 107.495 247.746 106.742 247.746H89.6897ZM98.2157 251.862C100.1 251.862 101.907 252.585 103.24 253.871C104.572 255.158 105.321 256.903 105.321 258.722C105.321 260.541 104.572 262.286 103.24 263.573C101.907 264.859 100.1 265.582 98.2157 265.582C96.3313 265.582 94.5241 264.859 93.1917 263.573C91.8592 262.286 91.1107 260.541 91.1107 258.722C91.1107 256.903 91.8592 255.158 93.1917 253.871C94.5241 252.585 96.3313 251.862 98.2157 251.862ZM98.2157 253.234C97.633 254.085 97.1499 255.004 96.8515 255.978H99.5798C99.2814 255.004 98.8125 254.085 98.2157 253.234ZM96.3684 253.536C95.061 253.961 93.9527 254.839 93.299 255.978H95.3737C95.6294 255.127 95.9421 254.304 96.3684 253.536ZM100.049 253.536C100.475 254.304 100.802 255.127 101.058 255.978H103.132C102.479 254.839 101.356 253.975 100.049 253.536ZM92.7164 257.35C92.6027 257.789 92.5317 258.242 92.5317 258.722C92.5317 259.202 92.6027 259.655 92.7164 260.094H95.1179C95.061 259.641 95.0184 259.189 95.0184 258.722C95.0184 258.256 95.061 257.803 95.1179 257.35H92.7164ZM96.5531 257.35C96.482 257.789 96.4394 258.256 96.4394 258.722C96.4394 259.189 96.482 259.641 96.5531 260.094H99.8782C99.9351 259.641 99.9919 259.189 99.9919 258.722C99.9919 258.256 99.9351 257.789 99.8782 257.35H96.5531ZM101.313 257.35C101.37 257.803 101.413 258.256 101.413 258.722C101.413 259.189 101.37 259.641 101.313 260.094H103.715C103.829 259.655 103.9 259.202 103.9 258.722C103.9 258.242 103.829 257.789 103.715 257.35H101.313ZM93.299 261.466C93.9527 262.605 95.061 263.469 96.3684 263.908C95.9421 263.14 95.6294 262.33 95.3737 261.466H93.299ZM96.8515 261.466C97.1499 262.454 97.633 263.359 98.2157 264.21C98.8125 263.359 99.2814 262.454 99.5798 261.466H96.8515ZM101.058 261.466C100.802 262.33 100.475 263.14 100.049 263.908C101.356 263.469 102.479 262.605 103.132 261.466H101.058ZM91.1107 268.326H105.321V271.07H91.1107V268.326Z" fill="black"/></svg>',
+      pan: '<svg class="stat-icon" width="30.58" height="23.52" viewBox="396.336 251.5 30.576 23.52" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M396.336 264.611C396.336 270.862 401.305 275.03 408.818 275.03C416.341 275.03 421.31 270.862 421.31 264.611C421.31 261.988 416.172 259.857 408.818 259.857C401.473 259.857 396.336 261.988 396.336 264.611ZM397.93 264.611C397.93 263.346 403.116 261.625 408.818 261.625C414.519 261.625 419.716 263.346 419.716 264.611C419.716 265.828 414.846 267.561 408.818 267.561C402.79 267.561 397.93 265.828 397.93 264.611ZM419.221 263.334L425.754 258.605C428.486 256.638 425.952 251.896 422.626 254.718L414.994 261.215L419.221 263.334ZM403.067 267.725L413.727 267.771C413.737 265.336 412.045 263.744 410.095 263.744C408.808 263.744 407.68 264.423 407.016 265.477C406.67 265.336 406.353 265.278 405.967 265.278C404.522 265.278 403.324 266.343 403.067 267.725Z" fill="black" fill-opacity="0.85"/></svg>'
+    };
+
+    const PLATE_IMAGE_SCALE = 0.90;
+    // Food diameter on plate = scale × fill. Baseline matches gyros-original (fill 0.90).
+    const PLATE_IMAGE_VISUAL_TARGET = PLATE_IMAGE_SCALE * 0.998;
+    const PLATE_IMAGE_CONTENT_FILL = {
+      "images/gyros-original.png": 0.900,
+      "images/gyros-original-new.png": 0.7984,
+      "images/gyros-germanized-new.png": 1.0531,
+      "images/gyros-germanized.png": 0.996,
+      "images/pasta-original.png": 1.085,
+      "images/pasta-germanized.png": 1.1044,
+      "images/pho-original.png": 0.960,
+      "images/pho-germanized.png": 0.860,
+      "images/friednoodles-original.png": 1.080,
+      "images/friednoodles-germanized.png": 1.080,
+      "images/pizza-original.png": 1.0925,
+      "images/pizza-germanized.png": 1.0904,
+      "images/pizza-1980-original.png": 0.8886,
+      "images/pizza-1980-germanized.png": 0.9704,
+      "images/sushi-original.png": 1.1084,
+      "images/sushi-germanized.png": 1.1510
+    };
+
+    const PLATE_IMAGE_POSITION = {
+      "images/pho-original.png": "calc(48% + 4px) calc(50% - 4px)",
+      "images/pho-germanized.png": "center calc(50% - 15px)",
+      "images/pasta-original.png": "calc(50% + 4px) calc(50% - 3px)",
+      "images/pasta-germanized.png": "calc(50% + 6px) calc(50% - 4px)",
+      "images/pizza-1980-germanized.png": "calc(50% + 1px) calc(50% - 5px)",
+      "images/pizza-1980-original.png": "calc(50% + 2px) calc(50% - 2px)",
+      "images/pizza-germanized.png": "center calc(50% - 4px)",
+      "images/pizza-original.png": "center calc(50% - 6px)",
+      "images/gyros-original-new.png": "calc(50% + 12px) calc(50% - 13px)",
+      "images/gyros-germanized-new.png": "calc(50% + 6px) calc(50% - 2px)"
+    };
+
+    function plateImageScaleFor(url) {
+      const fill = PLATE_IMAGE_CONTENT_FILL[url] ?? 0.998;
+      return PLATE_IMAGE_VISUAL_TARGET / fill;
+    }
+
+    const dishes = [
+      {
+        title: "Gyros", native: "(γύρος)", eyebrowNative: "αρχικό",
+        greetNative: "Καλή όρεξη", greetEn: "Enjoy", emoji: "🥙", year: 1980,
+        image: "images/gyros-original-new.png",
+        germanized: {
+          image: "images/gyros-germanized-new.png",
+          ingredients: [
+            ["Pork neck", "1 kg"],
+            ["Olive oil", "80 ml"],
+            ["Mustard (medium)", "2 tsp"],
+            ["Paprika powder", "3 tsp"],
+            ["Dried oregano", "2 tbs"],
+            ["Dried thyme/marjoram", "2 tbs"],
+            ["Garlic (pressed)", "3 cloves"],
+            ["Onion", "1 piece"],
+            ["Salt + white pepper", "1 tbs"],
+            ["Thick pita", "4 sheets"]
+          ],
+          optional: ["Tzatziki*", "Iceberg lettuce", "French fries*"]
+        },
+        ingredients: [
+          ["Pork shoulder", "1 kg"],
+          ["Olive oil", "60 ml"],
+          ["Red wine vinegar", "2 tbs"],
+          ["Garlic (minced)", "4 cloves"],
+          ["Dried oregano", "2 tbs"],
+          ["Dried thyme", "1 tbs"],
+          ["Tomato", "40 g"],
+          ["Salt + black pepper", "2 tsp"],
+          ["Pita", "4 sheets"],
+          ["Tzatziki", "200 g"]
+        ],
+        optional: ["Paprika", "Onion", "Fried potato chips"],
+        note: [
+          "Greek people introduced Gyros, Souvlaki,",
+          "and Moussaka to Germany"
+        ],
+        stats: [
+          ["people", "497.000 people of Greek ancestry"],
+          ["store", "First Greek restaurants: 1960"],
+          ["passport", "365.000 people hold Greek citizenship"],
+          ["pan", "Typical meal: Gyros, Souvlaki, Tzatziki, Moussaka"]
+        ]
+      },
+      {
+        title: "Pizza", native: "", eyebrowNative: "originale",
+        greetNative: "Buon appetito", greetEn: "Enjoy your meal", emoji: "🍕", year: 1980,
+        image: "images/pizza-1980-original.png",
+        germanized: {
+          image: "images/pizza-1980-germanized.png",
+          ingredients: [
+            ["All-purpose flour", "1 kg"],
+            ["Water", "600 ml"],
+            ["Dry yeast", "7 g"],
+            ["Salt", "20 g"],
+            ["Sunflower oil", "2 tbs"],
+            ["Tomato paste (canned)", "400 g"],
+            ["Gouda (grated)", "300 g"],
+            ["German salami", "150 g"],
+            ["Dried oregano", "1 tbs"],
+            ["Sugar", "1 tsp"]
+          ],
+          optional: [
+            "Canned mushrooms*",
+            "Paprika (sliced)",
+            "Ham (Kochschinken)"
+          ]
+        },
+        ingredients: [
+          ["Tipo 00 flour", "1 kg"],
+          ["Water", "600 ml"],
+          ["Fresh brewer's yeast", "2 g"],
+          ["Salt", "30 g"],
+          ["San Marzano tomatoes", "400 g"],
+          ["Fior di latte mozzarella", "250 g"],
+          ["Olive oil", "2 tbs"],
+          ["Fresh basil", "1 handful"],
+          ["Garlic", "1 clove"],
+          ["Sea salt", "1 tsp"]
+        ],
+        optional: [
+          "Oregano (dried)",
+          "Grana Padano (grated)",
+          "Black pepper"
+        ],
+        note: [
+          "Italian people introduced pizza,",
+          "a variety of pasta dishes to Germany"
+        ],
+        stats: [
+          ["people", "900.000 people of Italian ancestry"],
+          ["store", "First Italian restaurants: 1950"],
+          ["passport", "629.000 people hold Italian citizenship"],
+          ["pan", "Typical meal: Pizza, pasta dishes, antipasti"]
+        ]
+      },
+      {
+        title: "Pasta", native: "", eyebrowNative: "originale",
+        greetNative: "Buon appetito", greetEn: "Enjoy your meal", emoji: "🍝", year: 2000,
+        image: "images/pasta-original.png",
+        germanized: {
+          image: "images/pasta-germanized.png",
+          ingredients: [
+            ["Spaghetti", "400 g"],
+            ["garlic", "20 g"],
+            ["Heavy cream", "30 ml"],
+            ["Butter", "10 g"],
+            ["Emmentaler", "1 tbs"],
+            ["granules", "2 pcs"],
+            ["Salt/ pepper", "80 g"],
+            ["Tomato paste", "3 tbs"],
+            ["vegetable broth", "2 tbs"],
+            ["fresh basil", "5 g"]
+          ],
+          optional: ["Frozen peas*", "Ketchup*", "Chives (chopped)"]
+        },
+        ingredients: [
+          ["Spaghetti", "400 g"],
+          ["Garlic", "1 clove"],
+          ["Whole peeled tomatoes", "400 g"],
+          ["Dry white wine", "4 tbs"],
+          ["Pecorino Romano", "80 g"],
+          ["Red chili pepper", "1 piece"],
+          ["Olive oil", "1 tbs"],
+          ["Oregano", "1 tbs"],
+          ["Sea salt (pasta water)", "3 tbs"]
+        ],
+        optional: [
+          "Pecorino Romano (extra)",
+          "Fresh basil",
+          "Guanciale (crispy bits)"
+        ],
+        note: [
+          "Italian people introduced pizza,",
+          "a variety of pasta dishes to Germany"
+        ],
+        stats: [
+          ["people", "900.000 people of Italian ancestry"],
+          ["store", "First Italian restaurants: 1950"],
+          ["passport", "629.000 people hold Italian citizenship"],
+          ["pan", "Typical meal: Pizza, pasta dishes, antipasti"]
+        ]
+      },
+      {
+        title: "Pho", native: "(phở)", eyebrowNative: "nguyên bản",
+        greetNative: "Chúc ngon miệng", greetEn: "Enjoy your meal", emoji: "🍜", year: 2000,
+        image: "images/pho-original.png",
+        germanized: {
+          image: "images/pho-germanized.png",
+          ingredients: [
+            ["beeth broth", "2 L"],
+            ["Beef sirloin", "300 g"],
+            ["Rice noodles (thick)", "400 g"],
+            ["Ginger", "1 piece"],
+            ["Lemongrass", "2 stalks"],
+            ["Soy sauce", "60 ml"],
+            ["Spring onions", "4 pcs"],
+            ["Chili", "2 pcs"],
+            ["Hoisin sauce", "2 tsp"],
+            ["Sriracha", "1 tsp"]
+          ],
+          optional: ["Bean sprouts", "Tofu*", "Mushrooms*"]
+        },
+        ingredients: [
+          ["Beef bones", "Xương bò", "1.5 kg"],
+          ["Beef brisket", "Thịt gầu", "500 g"],
+          ["Rice noodles (bánh phở)", "Bánh phở", "400 g"],
+          ["Water", "Nước", "4.5 L"],
+          ["Fish sauce", "Nước mắm", "60 ml"],
+          ["Ginger (charred)", "Gừng nướng", "1 piece"],
+          ["Onion (charred)", "Hành tây nướng", "2 pcs"],
+          ["Star anise", "Hoa hồi", "5 pcs"],
+          ["Cinnamon stick", "Quế", "2 pcs"],
+          ["Rock sugar", "Đường phèn", "2 tsp"]
+        ],
+        optional: [
+          ["Thai basil (húng quế)", "Húng quế"],
+          ["Bean sprouts", "Giá đỗ"],
+          ["Lime wedges", "Chanh"]
+        ],
+        note: [
+          "Vietnamese people introduced Pho, Bánh Mì,",
+          "and summer rolls to Germany"
+        ],
+        stats: [
+          ["people", "209.000 people of Vietnamese ancestry"],
+          ["store", "First Vietnamese restaurants: 1980"],
+          ["passport", "85.000 people hold Vietnamese citizenship"],
+          ["pan", "Typical meal: Pho, rice dishes and fish sauce"]
+        ]
+      },
+      {
+        title: "Fried Noodles", native: "(炒面)", eyebrowNative: "原版",
+        greetNative: "请慢用", greetEn: "Let's eat", emoji: "🍜", year: 2000,
+        image: "images/friednoodles-original.png",
+        germanized: {
+          image: "images/friednoodles-germanized.png",
+          ingredients: [
+            ["Egg noodles", "400 g"],
+            ["Chicken breast", "250 g"],
+            ["Carrot", "150 g"],
+            ["Leek", "50 g"],
+            ["Sliced onion", "1 pcs"],
+            ["Minced ginger", "2 pcs"],
+            ["Soy sauce", "3 tbs"],
+            ["Sweet & sour sauce", "2 tbs"],
+            ["Sunflower oil", "3 tbs"],
+            ["Egg", "2 pcs"]
+          ],
+          optional: ["Spring onions", "Sriracha*", "Sesame seeds"]
+        },
+        ingredients: [
+          ["Egg noodles", "400 g"],
+          ["sliced pork", "250 g"],
+          ["bok choy", "150 g"],
+          ["Bean sprouts", "100 g"],
+          ["Minced garlic", "4 pcs"],
+          ["Fresh ginger", "1 pcs"],
+          ["Soy sauce", "3 tbs"],
+          ["Oyster sauce", "2 tbs"],
+          ["Shaoxing wine", "2 tbs"],
+          ["Sesame oil", "1 tbs"]
+        ],
+        optional: ["Spring onions", "White pepper", "Chili oil"],
+        note: [
+          "Chinese people introduced wok, tianshui",
+          "noodles and kung pao chicken to Germany"
+        ],
+        stats: [
+          ["people", "165.000 people of Chinese ancestry"],
+          ["store", "First Chinese restaurants: 1920"],
+          ["passport", "163.000 people hold Chinese citizenship"],
+          ["pan", "Typical meal: Fried rice, crispy duck, sour chicken"]
+        ]
+      },
+      {
+        title: "Pizza", native: "", eyebrowNative: "originale",
+        greetNative: "Buon appetito", greetEn: "Enjoy your meal", emoji: "🍕", year: 2020,
+        image: "images/pizza-original.png",
+        germanized: {
+          image: "images/pizza-germanized.png",
+          ingredients: [
+            ["flour", "1 kg"],
+            ["Water (lukewarm)", "600 ml"],
+            ["Dry yeast", "7 g"],
+            ["Salt", "22 g"],
+            ["Olive oil", "2 tbs"],
+            ["Tomato passata", "400 g"],
+            ["Mozzarella (ball)", "250 g"],
+            ["Ham (Italian-style)", "120 g"],
+            ["Honey chili drizzle", "1 tbs"],
+            ["Truffle oil (drizzle)", "30 g"]
+          ],
+          optional: [
+            "Burrata*",
+            "Prosciutto crudo",
+            "Rucola"
+          ]
+        },
+        ingredients: [
+          ["flour", "1 kg"],
+          ["Water", "650 ml"],
+          ["Fresh yeast", "1 g"],
+          ["Sea salt", "28 g"],
+          ["San Marzano tomatoes", "400 g"],
+          ["Fior di latte mozzarella", "150 g"],
+          ["Burrata", "150 g"],
+          ["Mortadella", "80 g"],
+          ["Olive Oil", "2 tbs"],
+          ["Lemon zest", "1 tsp"]
+        ],
+        optional: [
+          "Parmigiano Reggiano",
+          "Fresh basil"
+        ],
+        note: [
+          "Italian people introduced pizza,",
+          "a variety of pasta dishes to Germany"
+        ],
+        stats: [
+          ["people", "900.000 people of Italian ancestry"],
+          ["store", "First Italian restaurants: 1950"],
+          ["passport", "629.000 people hold Italian citizenship"],
+          ["pan", "Typical meal: Pizza, pasta dishes, antipasti"]
+        ]
+      },
+      {
+        title: "Sushi", native: "(すし)", eyebrowNative: "本格的",
+        greetNative: "いただきます!", greetEn: "Lets eat", emoji: "🍣", year: 2020,
+        image: "images/sushi-original.png",
+        germanized: {
+          image: "images/sushi-germanized.png",
+          ingredients: [
+            ["Short-grain rice", "500 g"],
+            ["Water", "540 ml"],
+            ["Sushi vinegar", "60 ml"],
+            ["Salmon (raw)", "200 g"],
+            ["Cream cheese", "150 g"],
+            ["Nori", "1 sheet"],
+            ["Soy sauce", "1 T"],
+            ["Sesame seeds", "1 T"],
+            ["Avocado", "150 g"],
+            ["Sweet chilli sauce", "2 T"]
+          ],
+          optional: ["Fried onions*", "Pickles*", "Cucumber"]
+        },
+        ingredients: [
+          ["Short-grain rice", "500 g"],
+          ["Water", "540 ml"],
+          ["Kombu (dried kelp)", "1 piece"],
+          ["Rice vinegar", "60 ml"],
+          ["Sugar", "2 tbsp"],
+          ["Salt", "1 tsp"],
+          ["Fish (tuna or salmon,raw)", "200 g"],
+          ["Soy sauce", "1 T"],
+          ["Wasabi", "1 T"],
+          ["Pickled ginger", "30 g"]
+        ],
+        optional: ["Cucumber", "Sesame", "Avocado"],
+        note: [
+          "japanese people introduced sushi,",
+          "sashimi & ramen"
+        ],
+        stats: [
+          ["people", "78.400 people of Japanese ancestry"],
+          ["store", "First Japanese restaurants: 1970"],
+          ["passport", "36.900 people hold Japanese citizenship"],
+          ["pan", "Typical meal: miso soup, cooked | rice, seafood & fish"]
+        ]
+      }
+    ];
+
+    let current = dishes.map((d, i) => i).filter((i) => dishes[i].year === 2000).pop() ?? 0;
+    // Toggle left  (off / aria-pressed=false) -> original (native) version
+    // Toggle right (on  / aria-pressed=true)  -> germanized version
+    let germanized = false;
+    let bubbleRevealed = false;
+    let bubbleTyped = false;
+    let typewriterGen = 0;
+    let counterGen = 0;
+    const RECEIPT_CHARS_PER_SEC = 234;
+    const RECEIPT_LINE_FEED_MS = 9;
+    const RECEIPT_START_MS = 13;
+    const RECEIPT_SECTION_MS = 22;
+    const RECEIPT_DOT_MS = 0.73;
+    const RECEIPT_DOT_MAX_MS = 60;
+    let phoEffectGen = 0;
+    let wokEffectGen = 0;
+    let wokTimeouts = [];
+    let pastaEffectGen = 0;
+    let steamGen = 0;
+    let steamFrame = null;
+    let steamResizeListener = null;
+    let plateHeatGen = 0;
+    let plateHeatFrame = null;
+    let pizzaEffectGen = 0;
+    let pizzaTimeouts = [];
+    let gyrosEffectGen = 0;
+    let gyrosTimeouts = [];
+
+    const PLATE_HEAT = {
+      driftStrength: 0.38,
+      turbulence: 0.09,
+      upward: 0.15,
+      drag: 7.5,
+      dxGain: 300,
+      dyGain: 220,
+      offsetRangeX: 24,
+      offsetRangeY: 16,
+      scaleBase: 2.05,
+      scaleAmp: 0.45,
+      scaleLerp: 0.05,
+      dtCap: 0.032,
+      ny: 0.38
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    const STEAM_BASE = {
+      maxParticles: 220,
+      seedParticles: 52,
+      spawnInterval: [180, 560],
+      lifetime: [9200, 18400],
+      baseRadius: [0.01, 0.026],
+      expandRate: [0.05, 0.13],
+      upward: [0.16, 0.28],
+      driftStrength: [0.38, 0.68],
+      turbulence: [0.07, 0.16],
+      spawnY: [0.86, 0.99],
+      spawnX: [0.47, 0.53],
+      spawnSpread: [0.03, 0.08],
+      blobAlpha: 1,
+      microBlobs: [5, 9],
+      detachedChance: 0.1
+    };
+
+    const STEAM_PRESETS = {
+      pho: {
+        maxParticles: 232,
+        spawnInterval: [170, 540],
+        lifetime: [9800, 19200],
+        expandRate: [0.055, 0.14],
+        upward: [0.15, 0.26],
+        blobAlpha: 1
+      },
+      wok: {
+        maxParticles: 240,
+        spawnInterval: [160, 520],
+        lifetime: [8800, 17800],
+        expandRate: [0.052, 0.135],
+        upward: [0.17, 0.3],
+        driftStrength: [0.42, 0.72],
+        blobAlpha: 1
+      },
+      pasta: {
+        maxParticles: 208,
+        spawnInterval: [200, 600],
+        lifetime: [9400, 18600],
+        expandRate: [0.045, 0.12],
+        blobAlpha: 1
+      },
+      pizza: {
+        maxParticles: 224,
+        spawnInterval: [175, 550],
+        lifetime: [9000, 18000],
+        expandRate: [0.05, 0.13],
+        blobAlpha: 1
+      },
+      gyros: {
+        maxParticles: 228,
+        spawnInterval: [170, 545],
+        lifetime: [9400, 18800],
+        expandRate: [0.052, 0.135],
+        driftStrength: [0.4, 0.7],
+        blobAlpha: 1
+      },
+      default: {}
+    };
+
+    const steamNoise = (() => {
+      const perm = new Uint8Array(512);
+      const src = new Uint8Array(256);
+      for (let i = 0; i < 256; i++) src[i] = i;
+      for (let i = 255; i > 0; i--) {
+        const j = (Math.random() * (i + 1)) | 0;
+        const t = src[i];
+        src[i] = src[j];
+        src[j] = t;
+      }
+      for (let i = 0; i < 512; i++) perm[i] = src[i & 255];
+      const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+      const lerp = (a, b, t) => a + t * (b - a);
+      const grad = (h, x, y) => {
+        const u = h & 1 ? -x : x;
+        const v = h & 2 ? -y : y;
+        return u + v;
+      };
+      function noise2(x, y) {
+        const xi = Math.floor(x) & 255;
+        const yi = Math.floor(y) & 255;
+        const xf = x - Math.floor(x);
+        const yf = y - Math.floor(y);
+        const u = fade(xf);
+        const v = fade(yf);
+        const aa = perm[perm[xi] + yi];
+        const ab = perm[perm[xi] + yi + 1];
+        const ba = perm[perm[xi + 1] + yi];
+        const bb = perm[perm[xi + 1] + yi + 1];
+        return lerp(
+          lerp(grad(aa, xf, yf), grad(ba, xf - 1, yf), u),
+          lerp(grad(ab, xf, yf - 1), grad(bb, xf - 1, yf - 1), u),
+          v
+        );
+      }
+      function fbm(x, y, oct = 4) {
+        let sum = 0;
+        let amp = 0.5;
+        let freq = 1;
+        for (let i = 0; i < oct; i++) {
+          sum += amp * noise2(x * freq, y * freq);
+          amp *= 0.5;
+          freq *= 2.03;
+        }
+        return sum;
+      }
+      return { noise2, fbm };
+    })();
+
+    function steamPreset(variant) {
+      return Object.assign({}, STEAM_BASE, STEAM_PRESETS[variant] || STEAM_PRESETS.default);
+    }
+
+    function plateSteamMarkup(variant) {
+      return (
+        `<div class="plate-steam plate-steam--${variant}" aria-hidden="true">` +
+          `<canvas class="plate-steam-canvas"></canvas>` +
+        `</div>`
+      );
+    }
+
+    function steamRand(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function steamRange(preset, key) {
+      const v = preset[key];
+      return Array.isArray(v) ? steamRand(v[0], v[1]) : v;
+    }
+
+    function steamMicroCluster(count) {
+      return Array.from({ length: count }, () => ({
+        ox: steamRand(-1, 1),
+        oy: steamRand(-1, 1),
+        scale: steamRand(0.42, 1.05),
+        weight: steamRand(0.22, 0.88),
+        aspect: steamRand(0.38, 2.4),
+        rot: Math.random() * Math.PI * 2,
+        rotDrift: steamRand(-0.00035, 0.00035),
+        curl: steamRand(-0.55, 0.55)
+      }));
+    }
+
+    const STEAM_LIFT = 0.18;
+    const STEAM_DRIFT = 0.12;
+    const STEAM_DRAG = 8.5;
+    const STEAM_DT_CAP = 0.032;
+    const STEAM_FADE_IN_FRAC = 0.35;
+
+    function steamBirthScale(age, lifetime) {
+      const life = age / lifetime;
+      if (life <= 0) return 0;
+      if (life >= 1) return 0;
+      if (life < STEAM_FADE_IN_FRAC) {
+        const t = life / STEAM_FADE_IN_FRAC;
+        return Math.pow(t, 2);
+      }
+      return 1;
+    }
+
+    function spawnSteamParticle(preset, w, h) {
+      const detached = Math.random() < preset.detachedChance;
+      const spread = steamRange(preset, "spawnSpread") * w * (detached ? 2.4 : 1);
+      const cx = steamRange(preset, "spawnX") * w;
+      const baseR = steamRange(preset, "baseRadius") * Math.min(w, h);
+      const microCount = (preset.microBlobs[0] + Math.random() * (preset.microBlobs[1] - preset.microBlobs[0] + 1)) | 0;
+      const lean = steamRand(-1, 1);
+      const lift = h * STEAM_LIFT;
+      const drift = w * STEAM_DRIFT;
+      return {
+        x: cx + steamRand(-spread, spread),
+        y: steamRange(preset, "spawnY") * h + steamRand(-0.012, 0.012) * h,
+        spawnY: 0,
+        vx: lean * steamRand(0.008, 0.028) * drift * (detached ? 2.2 : 1),
+        vy: -steamRange(preset, "upward") * lift * steamRand(0.85, 1.15),
+        born: performance.now(),
+        lifetime: steamRange(preset, "lifetime"),
+        targetBaseRadius: baseR * (detached ? 0.72 : 1),
+        expandRate: steamRange(preset, "expandRate"),
+        driftStrength: steamRange(preset, "driftStrength") * (detached ? 1.45 : 1),
+        turbulence: steamRange(preset, "turbulence"),
+        upward: steamRange(preset, "upward"),
+        lean,
+        detached,
+        phase: Math.random() * Math.PI * 2,
+        micro: steamMicroCluster(microCount),
+        tendrils: detached ? [] : (
+          Math.random() < 0.22
+            ? [spawnSteamTendril()]
+            : []
+        )
+      };
+    }
+
+    function spawnSteamTendril() {
+      return {
+        offset: steamRand(0.35, 0.92),
+        side: Math.random() < 0.5 ? -1 : 1,
+        strength: steamRand(0.45, 1.1),
+        phase: Math.random() * Math.PI * 2,
+        lifetime: steamRand(0.35, 0.72)
+      };
+    }
+
+    function steamFlowVector(p, w, h, now) {
+      const nx = p.x / w;
+      const ny = p.y / h;
+      const t = now * 0.000038 + p.phase;
+      const n1 = steamNoise.fbm(nx * 3.6 + t * 0.85, ny * 2.8 - t * 0.55, 4);
+      const n2 = steamNoise.fbm(nx * 5.4 - t * 0.42, ny * 4.6 + t * 0.33, 3);
+      const n3 = steamNoise.fbm(nx * 2.1 + p.lean, ny * 6.2 - t * 0.2, 2);
+      const height = 1 - ny;
+      const climb = Math.max(0, (p.spawnY - p.y) / h);
+      const bulge = (n2 - 0.1) * p.driftStrength * (0.35 + climb * 1.15);
+      const pinch = Math.sin(t * 1.7 + climb * 4.2) * 0.06 * (1 - climb * 0.4);
+      const rise = p.upward * (0.68 + height * 0.82);
+      const lift = h * STEAM_LIFT;
+      const drift = w * STEAM_DRIFT;
+      return {
+        vx: (bulge + n3 * p.turbulence * 0.42 + p.lean * 0.018 + pinch) * drift,
+        vy: (-rise + (n1 - 0.05) * p.turbulence * 0.28 - climb * 0.008) * lift
+      };
+    }
+
+    function updateSteamParticle(p, dt, w, h, now) {
+      if (!p.spawnY) p.spawnY = p.y;
+      const flow = steamFlowVector(p, w, h, now);
+      const drag = STEAM_DRAG + (p.detached ? 3.5 : 0);
+      p.vx += (flow.vx - p.vx) * drag * dt;
+      p.vy += (flow.vy - p.vy) * drag * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      const age = now - p.born;
+      const climb = Math.max(0, (p.spawnY - p.y) / h);
+      const targetR = p.targetBaseRadius + climb * p.expandRate * h;
+      p.radius = targetR * steamBirthScale(age, p.lifetime);
+
+      if (!p.detached && p.tendrils.length < 2 && climb > 0.18 && Math.random() < 0.55 * dt) {
+        p.tendrils.push(spawnSteamTendril());
+      }
+      for (let i = p.tendrils.length - 1; i >= 0; i--) {
+        p.tendrils[i].age = (p.tendrils[i].age || 0) + (dt * 1000) / p.lifetime;
+        if (p.tendrils[i].age > p.tendrils[i].lifetime) p.tendrils.splice(i, 1);
+      }
+    }
+
+    function primeSteamParticle(p, age, w, h, now) {
+      const step = 0.042;
+      let elapsed = 0;
+      while (elapsed < age) {
+        const dt = Math.min(step, (age - elapsed) / 1000);
+        updateSteamParticle(p, dt, w, h, now - age + elapsed);
+        elapsed += dt * 1000;
+      }
+    }
+
+    function steamParticleAlpha(p, age) {
+      const life = age / p.lifetime;
+      if (life <= 0 || life >= 1) return 0;
+
+      let alpha;
+      if (life < STEAM_FADE_IN_FRAC) {
+        const t = life / STEAM_FADE_IN_FRAC;
+        alpha = Math.pow(t, 2);
+      } else {
+        const fadeOutT = (life - STEAM_FADE_IN_FRAC) / (1 - STEAM_FADE_IN_FRAC);
+        alpha = 1 - Math.pow(fadeOutT, 1.12);
+      }
+
+      const core = 1 - Math.pow(life, 1.35) * 0.12;
+      return alpha * core * (p.detached ? 0.88 : 1);
+    }
+
+    const STEAM_UNIT_PEAK = 0.20;
+
+    function drawSteamSoftUnit(targetCtx, x, y, radius, strength, sx, sy, rot) {
+      if (strength <= 0 || radius <= 0) return;
+      const peak = STEAM_UNIT_PEAK * strength;
+      if (peak <= 0) return;
+
+      targetCtx.save();
+      targetCtx.translate(x, y);
+      targetCtx.rotate(rot);
+      targetCtx.scale(sx, sy);
+      const grad = targetCtx.createRadialGradient(0, 0, 0, 0, 0, radius);
+      grad.addColorStop(0, `rgba(255,255,255,${peak})`);
+      grad.addColorStop(1, "rgba(255,255,255,0)");
+      targetCtx.fillStyle = grad;
+      targetCtx.beginPath();
+      targetCtx.arc(0, 0, radius, 0, Math.PI * 2);
+      targetCtx.fill();
+      targetCtx.restore();
+    }
+
+    function drawSteamParticle(targetCtx, p, age, preset, w, h, now) {
+      const life = age / p.lifetime;
+      const climb = Math.max(0, (p.spawnY - p.y) / h);
+      const fade = steamParticleAlpha(p, age);
+      if (fade <= 0) return;
+
+      const spread = p.radius * (0.38 + climb * 1.05);
+      const edgeSpread = spread * (1.35 + life * 0.85);
+      const t = now * 0.00062 + p.phase;
+      const intensity = preset.blobAlpha * fade;
+
+      for (const m of p.micro) {
+        const curlX = Math.sin(t * 1.15 + m.curl * 3.1) * spread * 0.12;
+        const curlY = Math.cos(t * 0.88 + m.curl * 2.4) * spread * 0.085;
+        const px = p.x + m.ox * edgeSpread + curlX;
+        const py = p.y + m.oy * spread * 0.72 + curlY - climb * p.radius * 0.08;
+        const r = p.radius * m.scale * (0.55 + climb * 0.65);
+        const aspect = Math.max(0.32, m.aspect + Math.sin(t + m.curl) * 0.18);
+        const sx = Math.sqrt(aspect);
+        const sy = 1 / Math.sqrt(aspect);
+        const rot = m.rot + age * m.rotDrift + m.curl * climb;
+        const strength = intensity * m.weight * (0.82 + (1 - Math.abs(m.ox)) * 0.22);
+        drawSteamSoftUnit(targetCtx, px, py, r, strength, sx, sy, rot);
+      }
+
+      for (const tendril of p.tendrils) {
+        const u = tendril.age ? tendril.age / tendril.lifetime : 0;
+        const tendrilFade = fade * (1 - u) * tendril.strength;
+        if (tendrilFade <= 0) continue;
+        const side = tendril.side;
+        const tx = p.x + side * spread * (0.55 + u * 1.1 + tendril.offset * 0.35);
+        const ty = p.y - climb * h * (0.04 + u * 0.08) + Math.sin(t * 1.35 + tendril.phase) * spread * 0.16;
+        const tr = p.radius * (0.22 + (tendril.offset % 0.26)) * (1 - u * 0.35);
+        drawSteamSoftUnit(
+          targetCtx,
+          tx,
+          ty,
+          tr,
+          intensity * tendrilFade * 0.55,
+          0.85 + (tendril.phase % 0.8),
+          0.62 + (tendril.offset % 0.65),
+          tendril.phase + u * 2
+        );
+        drawSteamSoftUnit(
+          targetCtx,
+          tx + side * tr * 0.35,
+          ty - tr * 0.25,
+          tr * 0.42,
+          intensity * tendrilFade * 0.28,
+          1.3,
+          0.65,
+          tendril.phase
+        );
+      }
+    }
+
+    function addSteamParticle(startNow, preset, w, h, primeAge = 0) {
+      const p = spawnSteamParticle(preset, w, h);
+      const ageIn = Math.max(0, Math.min(primeAge, p.lifetime * 0.98));
+      if (ageIn > 0) {
+        primeSteamParticle(p, ageIn, w, h, startNow);
+      }
+      p.born = startNow - ageIn;
+      return p;
+    }
+
+    function steamSpawnDelay(preset, now, salt = 0) {
+      const wobble = 0.72 + steamNoise.fbm(now * 0.00007 + salt * 1.7, 1.7 + salt, 2) * 0.56;
+      return steamRange(preset, "spawnInterval") * wobble + steamRand(0, 220);
+    }
+
+    function steamMotionScale() {
+      return prefersReducedMotion() ? 0.55 : 1;
+    }
+
+    function stopPlateSteam() {
+      steamGen++;
+      if (steamFrame) {
+        cancelAnimationFrame(steamFrame);
+        steamFrame = null;
+      }
+      if (steamResizeListener) {
+        window.removeEventListener("resize", steamResizeListener);
+        steamResizeListener = null;
+      }
+    }
+
+    function startPlateSteam(variant, plate) {
+      const preset = steamPreset(variant);
+      const motionScale = steamMotionScale();
+      const root = plate
+        ? plate.querySelector(".plate-steam")
+        : document.querySelector(`.plate-steam--${variant}`);
+      const canvas = root && root.querySelector(".plate-steam-canvas");
+      if (!canvas) return;
+
+      stopPlateSteam();
+      const gen = steamGen;
+      const ctx = canvas.getContext("2d", { alpha: true });
+      if (!ctx) return;
+
+      const dprCap = 2;
+      let viewW = 0;
+      let viewH = 0;
+      let lastFrame = performance.now();
+      let particles = [];
+      let lastSpawn = 0;
+      let nextSpawnDelay = 0;
+
+      function measureSteamSize() {
+        return {
+          w: Math.max(1, root.offsetWidth),
+          h: Math.max(1, root.offsetHeight)
+        };
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+        const { w: newW, h: newH } = measureSteamSize();
+        if (viewW > 0 && viewH > 0 && particles.length) {
+          const sx = newW / viewW;
+          const sy = newH / viewH;
+          const scale = (sx + sy) * 0.5;
+          for (const p of particles) {
+            p.x *= sx;
+            p.y *= sy;
+            if (p.spawnY) p.spawnY *= sy;
+            if (p.targetBaseRadius) p.targetBaseRadius *= scale;
+            if (p.radius) p.radius *= scale;
+            p.vx *= sx;
+            p.vy *= sy;
+          }
+        }
+        viewW = newW;
+        viewH = newH;
+        canvas.width = Math.max(1, Math.round(viewW * dpr));
+        canvas.height = Math.max(1, Math.round(viewH * dpr));
+        canvas.style.width = `${viewW}px`;
+        canvas.style.height = `${viewH}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function onWindowResize() {
+        if (gen !== steamGen) return;
+        resizeCanvas();
+      }
+
+      window.addEventListener("resize", onWindowResize);
+      steamResizeListener = onWindowResize;
+
+      function seedParticles(startNow) {
+        particles = [];
+        const count = Math.max(28, Math.round(preset.seedParticles * motionScale));
+        for (let i = 0; i < count; i++) {
+          const p = spawnSteamParticle(preset, viewW, viewH);
+          const seedAge = Math.random() * p.lifetime;
+          primeSteamParticle(p, seedAge, viewW, viewH, startNow);
+          p.born = startNow - seedAge;
+          particles.push(p);
+        }
+      }
+
+      function replaceDeadParticle(now) {
+        const maxParticles = Math.max(36, Math.round(preset.maxParticles * motionScale));
+        if (particles.length >= maxParticles) return;
+        particles.push(addSteamParticle(now, preset, viewW, viewH, 0));
+      }
+
+      function beginLoop() {
+        resizeCanvas();
+        if (viewW < 8 || viewH < 8) {
+          steamFrame = requestAnimationFrame(() => {
+            if (gen !== steamGen) return;
+            beginLoop();
+          });
+          return;
+        }
+
+        const startNow = performance.now();
+        seedParticles(startNow);
+        lastSpawn = startNow;
+        nextSpawnDelay = steamSpawnDelay(preset, lastSpawn, Math.random() * 4);
+
+        const tick = (now) => {
+          if (gen !== steamGen) return;
+
+          const dt = Math.min(STEAM_DT_CAP, (now - lastFrame) / 1000) * motionScale;
+          lastFrame = now;
+
+          const maxParticles = Math.max(36, Math.round(preset.maxParticles * motionScale));
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            const age = now - p.born;
+            if (age >= p.lifetime) {
+              particles.splice(i, 1);
+              replaceDeadParticle(now);
+              continue;
+            }
+            updateSteamParticle(p, dt, viewW, viewH, now);
+          }
+
+          if (now - lastSpawn >= nextSpawnDelay && particles.length < maxParticles) {
+            particles.push(addSteamParticle(now, preset, viewW, viewH, 0));
+            lastSpawn = now;
+            nextSpawnDelay = steamSpawnDelay(preset, now, particles.length * 0.31);
+          }
+
+          ctx.clearRect(0, 0, viewW, viewH);
+          ctx.globalCompositeOperation = "lighter";
+          ctx.globalAlpha = 1;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            const age = now - p.born;
+            if (age < p.lifetime) {
+              drawSteamParticle(ctx, p, age, preset, viewW, viewH, now);
+            }
+          }
+
+          ctx.globalCompositeOperation = "source-over";
+          ctx.globalAlpha = 1;
+          steamFrame = requestAnimationFrame(tick);
+        };
+
+        steamFrame = requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(beginLoop);
+    }
+
+    const LANDING_QUESTIONS = [
+      { text: "Explore the history of international culinary influences in Germany", lang: "en" },
+    ];
+    const APPETIT_PHRASES = [
+      { text: "Guten Appetit", lang: "de" },
+      { text: "Bon appétit", lang: "fr" },
+      { text: "Buon appetito", lang: "it" },
+      { text: "Buen provecho", lang: "es" },
+      { text: "Afiyet olsun", lang: "tr" },
+      { text: "Chúc ngon miệng", lang: "vi" },
+      { text: "Καλή όρεξη", lang: "el" },
+      { text: "いただきます", lang: "ja" },
+    ];
+    const APPETIT_TYPE_MS = 95;
+    const APPETIT_HOLD_MS = 1800;
+    const APPETIT_BETWEEN_MS = 450;
+    let appetitIndex = 0;
+    const LANDING_TYPE_MS = 14;
+    const LANDING_RING_PAUSE_MS = 400;
+    const LANDING_HOLD_MS = 3200;
+    const LANDING_BETWEEN_LANG_MS = 350;
+    const IDLE_MS = 240000;
+    let landingLangIndex = 0;
+    let landingGen = 0;
+    let idleTimer = null;
+    let appVisible = false;
+    let dishSelecting = false;
+    let entranceGen = 0;
+
+    function motionMs(token) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+      return parseInt(val, 10) || 400;
+    }
+
+    function waitMs(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function nextFrame() {
+      return new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      });
+    }
+
+    function waitTransition(node, propertyName, fallbackMs) {
+      return new Promise((resolve) => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          node.removeEventListener("transitionend", onEnd);
+          resolve();
+        };
+        const onEnd = (e) => {
+          if (e.target === node && e.propertyName === propertyName) finish();
+        };
+        node.addEventListener("transitionend", onEnd);
+        const timeout = fallbackMs ?? Math.max(
+          motionMs("--motion-entrance-dish"),
+          motionMs("--motion-entrance-card"),
+          motionMs("--motion-entrance-bubble")
+        ) + 120;
+        setTimeout(finish, timeout);
+      });
+    }
+
+    async function waitEntrance(node, durationMs) {
+      await waitTransition(node, "opacity", durationMs + 80);
+    }
+
+    function resetEntranceClasses(app) {
+      app.classList.remove(
+        "is-entrance",
+        "is-entrance-full",
+        "is-entrance-reset",
+        "is-enter-plate",
+        "is-enter-years",
+        "is-enter-card",
+        "is-enter-bubble",
+        "is-settled",
+        "is-bubble-locked"
+      );
+    }
+
+    function snapEntranceHidden(app) {
+      app.classList.add("is-entrance", "is-entrance-reset");
+      app.classList.remove("is-enter-plate", "is-enter-card", "is-enter-bubble");
+      void app.offsetWidth;
+      app.classList.remove("is-entrance-reset");
+    }
+
+    async function runEntranceSequence({ mode, dish, ingRows, optItems, deferPlateEffects, keepBubble }) {
+      entranceGen++;
+      const gen = entranceGen;
+      typewriterGen++;
+
+      const app = el("app-content");
+      const isFull = mode === "full";
+      const lockBubble = keepBubble === true;
+      app.classList.toggle("is-bubble-locked", lockBubble);
+
+      if (isFull) {
+        app.classList.remove(
+          "is-settled",
+          "is-enter-years",
+          "is-enter-card",
+          "is-enter-bubble"
+        );
+        if (!app.classList.contains("is-entrance")) {
+          app.classList.add("is-entrance", "is-entrance-full");
+        }
+      } else {
+        app.classList.remove("is-settled", "is-entrance-full");
+        snapEntranceHidden(app);
+      }
+
+      await nextFrame();
+      if (gen !== entranceGen) return;
+
+      if (prefersReducedMotion()) {
+        app.classList.add(
+          "is-enter-plate",
+          "is-enter-years",
+          "is-enter-card"
+        );
+        if (!deferPlateEffects) startPlateEffects(dish);
+        await startTypewriter(ingRows, optItems);
+        if (gen !== entranceGen) return;
+        app.classList.add("is-enter-bubble");
+        if (!lockBubble) {
+          counterGen++;
+          animateBubbleTypewriter(counterGen);
+        }
+        bubbleRevealed = true;
+        app.classList.add("is-settled");
+        app.classList.remove(
+          "is-entrance",
+          "is-entrance-full",
+          "is-enter-plate",
+          "is-enter-years",
+          "is-enter-card",
+          "is-enter-bubble"
+        );
+        return;
+      }
+
+      const plateAlreadyVisible = isFull && app.classList.contains("is-enter-plate");
+
+      if (!plateAlreadyVisible) {
+        app.classList.add("is-enter-plate");
+        await waitEntrance(el("plate"), motionMs("--motion-entrance-dish"));
+        if (gen !== entranceGen) return;
+      } else if (isFull) {
+        await waitMs(motionMs("--motion-entrance-dish-hold"));
+        if (gen !== entranceGen) return;
+      }
+
+      if (!deferPlateEffects) startPlateEffects(dish);
+
+      if (isFull) {
+        app.classList.add("is-enter-years");
+        const stagger = motionMs("--motion-entrance-year-stagger");
+        const duration = motionMs("--motion-entrance-year");
+        await waitMs(stagger * 2 + duration);
+        if (gen !== entranceGen) return;
+
+        await waitMs(motionMs("--motion-entrance-pre-card-hold"));
+        if (gen !== entranceGen) return;
+      }
+
+      app.classList.add("is-enter-card");
+      await waitEntrance(el("card"), motionMs("--motion-entrance-card"));
+      if (gen !== entranceGen) return;
+
+      await startTypewriter(ingRows, optItems);
+      if (gen !== entranceGen) return;
+
+      await waitMs(motionMs("--motion-entrance-bubble-delay"));
+      if (gen !== entranceGen) return;
+
+      app.classList.add("is-enter-bubble");
+      await waitEntrance(el("bubble"), motionMs("--motion-entrance-bubble") + 80);
+      if (gen !== entranceGen) return;
+
+      if (!lockBubble) {
+        counterGen++;
+        animateBubbleTypewriter(counterGen);
+      }
+      bubbleRevealed = true;
+
+      app.classList.add("is-settled");
+      app.classList.remove(
+        "is-entrance",
+        "is-entrance-full",
+        "is-enter-plate",
+        "is-enter-years",
+        "is-enter-card",
+        "is-enter-bubble"
+      );
+    }
+
+    function resetAppIntro() {
+      dishSelecting = false;
+      bubbleRevealed = false;
+      entranceGen++;
+      resetEntranceClasses(el("app-content"));
+    }
+
+    async function revealMainApp(index) {
+      current = index;
+      germanized = false;
+      bubbleRevealed = false;
+      el("lang-toggle").setAttribute("aria-pressed", "false");
+      el("lang-label").textContent = "Original";
+      document.querySelectorAll(".year").forEach((y) => {
+        y.classList.toggle("active", y.dataset.year === "2000");
+      });
+
+      render({ deferReveal: true, deferPlate: true, deferEntrance: true });
+
+      const d = dishes[current];
+      const app = el("app-content");
+
+      resetEntranceClasses(app);
+      setupPlateForDish(d, null, { deferEffects: true });
+
+      app.classList.add("is-entrance", "is-entrance-full", "is-entrance-reset", "is-enter-plate");
+      void app.offsetWidth;
+      app.classList.remove("is-entrance-reset");
+      app.setAttribute("aria-hidden", "false");
+      app.classList.add("is-visible");
+
+      await nextFrame();
+
+      appVisible = true;
+      dishSelecting = false;
+      resetIdleTimer();
+
+      const ingRows = d.ingredients.map((row) => (row.length === 3 ? [row[0], row[2]] : row));
+      const optItems = d.optional.map((o) => (Array.isArray(o) ? [o[0], false] : [o, false]));
+
+      await runEntranceSequence({
+        mode: "full",
+        dish: d,
+        ingRows,
+        optItems,
+        deferPlateEffects: false
+      });
+    }
+
+    function clearIdleTimer() {
+      if (idleTimer) {
+        clearTimeout(idleTimer);
+        idleTimer = null;
+      }
+    }
+
+    function resetIdleTimer() {
+      if (!appVisible) return;
+      clearIdleTimer();
+      idleTimer = setTimeout(showLanding, IDLE_MS);
+    }
+
+    function bindIdleReset() {
+      const app = el("app-content");
+      const onUse = () => resetIdleTimer();
+      app.addEventListener("pointerdown", onUse, { passive: true });
+      app.addEventListener("click", onUse);
+      app.addEventListener("keydown", onUse);
+    }
+
+    function landingWait(ms, gen) {
+      return new Promise((resolve) => {
+        setTimeout(() => { if (gen === landingGen) resolve(); }, ms);
+      });
+    }
+
+    function findOrphanTokenIndex(qEl, tokens) {
+      const textNode = qEl.firstChild;
+      if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return -1;
+
+      const range = document.createRange();
+      const lineMap = new Map();
+      let pos = 0;
+
+      for (let i = 0; i < tokens.length; i++) {
+        const token = tokens[i];
+        range.setStart(textNode, pos);
+        range.setEnd(textNode, pos + token.length);
+        const top = Math.round(range.getBoundingClientRect().top);
+        if (!lineMap.has(top)) lineMap.set(top, []);
+        lineMap.get(top).push(i);
+        pos += token.length;
+        if (i < tokens.length - 1) pos += 1;
+      }
+
+      for (const indices of lineMap.values()) {
+        if (indices.length === 1) return indices[0];
+      }
+      return -1;
+    }
+
+    async function landingTextWithoutSingleWordLine(text, qEl) {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      const words = text.trim().split(/\s+/);
+      if (words.length < 2) return text;
+
+      const saved = {
+        text: qEl.textContent,
+        visibility: qEl.style.visibility,
+        opacity: qEl.style.opacity,
+        hadVisible: qEl.classList.contains("is-visible")
+      };
+
+      qEl.classList.add("is-visible");
+      qEl.style.visibility = "hidden";
+      qEl.style.opacity = "1";
+
+      const tokens = [...words];
+      while (tokens.length >= 2) {
+        qEl.textContent = tokens.join(" ");
+        const orphanIdx = findOrphanTokenIndex(qEl, tokens);
+        if (orphanIdx < 1) break;
+        const last = tokens.splice(orphanIdx, 1)[0];
+        tokens[orphanIdx - 1] = `${tokens[orphanIdx - 1]}\u00A0${last}`;
+      }
+
+      qEl.textContent = saved.text;
+      qEl.style.visibility = saved.visibility;
+      qEl.style.opacity = saved.opacity;
+      if (!saved.hadVisible) qEl.classList.remove("is-visible");
+
+      return tokens.join(" ");
+    }
+
+    function landingDisplayText(question, qEl) {
+      if (question.singleLine) {
+        return question.text.trim().split(/\s+/).join("\u00A0");
+      }
+      return landingTextWithoutSingleWordLine(question.text, qEl);
+    }
+
+    function lockLandingQuestionWidth(qEl, text) {
+      qEl.textContent = text;
+      const w = qEl.offsetWidth;
+      qEl.textContent = "";
+      qEl.style.minWidth = `${w}px`;
+      qEl.style.maxWidth = `${w}px`;
+    }
+
+    function resetLandingQuestionLayout(qEl) {
+      qEl.textContent = "";
+      qEl.style.minWidth = "";
+      qEl.style.maxWidth = "";
+    }
+
+    async function runLandingQuestion(gen, revealTap) {
+      const qEl = el("landing-question");
+      const tapEl = el("landing-tap");
+      const question = LANDING_QUESTIONS[landingLangIndex];
+      qEl.classList.toggle("is-single-line", Boolean(question.singleLine));
+      const displayText = await landingDisplayText(question, qEl);
+
+      qEl.classList.add("is-visible");
+      qEl.style.opacity = "1";
+      qEl.lang = question.lang;
+
+      const savedVisibility = qEl.style.visibility;
+      qEl.style.visibility = "hidden";
+      lockLandingQuestionWidth(qEl, displayText);
+      qEl.style.visibility = savedVisibility;
+
+      if (prefersReducedMotion()) {
+        qEl.textContent = displayText;
+      } else {
+        for (let i = 0; i < displayText.length; i++) {
+          if (gen !== landingGen) return false;
+          qEl.textContent = displayText.slice(0, i + 1);
+          await landingWait(LANDING_TYPE_MS, gen);
+        }
+      }
+
+      if (gen !== landingGen) return false;
+
+      if (revealTap) {
+        await landingWait(LANDING_RING_PAUSE_MS, gen);
+        if (gen !== landingGen) return false;
+        tapEl.classList.add("is-visible");
+      }
+
+      return true;
+    }
+
+    async function runAppetitLoop(gen) {
+      const aEl = el("landing-appetit");
+      if (!aEl) return;
+      while (gen === landingGen) {
+        const phrase = APPETIT_PHRASES[appetitIndex % APPETIT_PHRASES.length];
+        aEl.lang = phrase.lang;
+        aEl.textContent = "";
+        aEl.classList.add("is-visible");
+
+        if (prefersReducedMotion()) {
+          aEl.textContent = phrase.text;
+        } else {
+          for (let c = 0; c < phrase.text.length; c++) {
+            if (gen !== landingGen) return;
+            aEl.textContent = phrase.text.slice(0, c + 1);
+            await landingWait(APPETIT_TYPE_MS, gen);
+          }
+        }
+        if (gen !== landingGen) return;
+
+        await landingWait(APPETIT_HOLD_MS, gen);
+        if (gen !== landingGen) return;
+
+        aEl.classList.remove("is-visible");
+        appetitIndex = (appetitIndex + 1) % APPETIT_PHRASES.length;
+        await landingWait(APPETIT_BETWEEN_MS, gen);
+      }
+    }
+
+    async function runLandingSequence() {
+      landingGen++;
+      const gen = landingGen;
+      const qEl = el("landing-question");
+      const tapEl = el("landing-tap");
+
+      runAppetitLoop(gen);
+
+      qEl.classList.remove("is-visible");
+      resetLandingQuestionLayout(qEl);
+      qEl.style.opacity = "0";
+      tapEl.classList.remove("is-visible");
+
+      let tapShown = false;
+
+      while (gen === landingGen) {
+        const ok = await runLandingQuestion(gen, !tapShown);
+        if (!ok || gen !== landingGen) return;
+        if (!tapShown) tapShown = true;
+
+        if (LANDING_QUESTIONS.length <= 1) return;
+
+        await landingWait(LANDING_HOLD_MS, gen);
+        if (gen !== landingGen) return;
+
+        landingLangIndex = (landingLangIndex + 1) % LANDING_QUESTIONS.length;
+        resetLandingQuestionLayout(qEl);
+        await landingWait(LANDING_BETWEEN_LANG_MS, gen);
+      }
+    }
+
+    function showApp() {
+      landingGen++;
+      clearIdleTimer();
+      el("landing").classList.add("is-hidden");
+      el("landing-tap").classList.remove("is-visible");
+      dishSelecting = true;
+      revealMainApp(4);
+    }
+
+    function showLanding() {
+      if (!appVisible) return;
+      appVisible = false;
+      landingLangIndex = (landingLangIndex + 1) % LANDING_QUESTIONS.length;
+      stopPhoEffects();
+      stopWokEffects();
+      stopPastaEffects();
+      stopPizzaEffects();
+      stopGyrosEffects();
+      stopSushiEffects();
+      resetAppIntro();
+      el("app-content").classList.remove("is-visible");
+      el("app-content").setAttribute("aria-hidden", "true");
+      el("landing").classList.remove("is-hidden");
+      clearIdleTimer();
+      runLandingSequence();
+    }
+
+    el("landing-tap").addEventListener("click", showApp);
+
+    const SERIAL_BAUD = 115200;
+    // Arduino event → UI action (only on touched: true)
+    const SERIAL_EVENT_ACTIONS = {
+      start: "start",
+      center_tap: "center_tap",
+      lang_toggle: "lang",
+      year_1980: "year_1980",
+      year_2000: "year_2000",
+      year_2020: "year_2020",
+      arrow_prev: "prev",
+      arrow_next: "next"
+    };
+    const CENTER_PAD_ACTIONS = new Set(["start", "center_tap", "year_2000"]);
+
+    let serialPort = null;
+    let serialReader = null;
+    let serialAbort = null;
+    let serialBuffer = "";
+    let serialConnected = false;
+
+    function setSerialStatus(text, isError) {
+      const node = el("serial-status");
+      node.textContent = text;
+      node.classList.toggle("is-error", Boolean(isError));
+    }
+
+    function hideSerialOverlay() {
+      el("serial-overlay").classList.add("is-hidden");
+    }
+
+    function isLandingVisible() {
+      return !appVisible && !el("landing").classList.contains("is-hidden");
+    }
+
+    function handleCenterPadTap() {
+      if (isLandingVisible()) {
+        showApp();
+        return;
+      }
+      if (!appVisible || dishSelecting) return;
+      const btn = document.querySelector('.year[data-event="year_2000"]');
+      if (btn) btn.click();
+      resetIdleTimer();
+    }
+
+    function handleSerialEvent(eventName) {
+      const action = SERIAL_EVENT_ACTIONS[eventName];
+      if (!action) return;
+
+      if (CENTER_PAD_ACTIONS.has(action)) {
+        handleCenterPadTap();
+        return;
+      }
+
+      if (!appVisible || dishSelecting) return;
+
+      if (action === "prev") {
+        go(-1);
+      } else if (action === "next") {
+        go(1);
+      } else if (action === "lang") {
+        el("lang-toggle").click();
+      } else if (action.startsWith("year_")) {
+        const year = Number(action.replace("year_", ""));
+        const btn = document.querySelector(`.year[data-year="${year}"]`);
+        if (btn) btn.click();
+      }
+      resetIdleTimer();
+    }
+
+    function processSerialLine(line) {
+      if (!line) return;
+      let msg;
+      try {
+        msg = JSON.parse(line);
+      } catch {
+        console.warn("Serial: ungültiges JSON", line);
+        return;
+      }
+      if (!msg || msg.touched !== true || typeof msg.event !== "string") return;
+      handleSerialEvent(msg.event);
+    }
+
+    function drainSerialBuffer() {
+      let newline;
+      while ((newline = serialBuffer.indexOf("\n")) !== -1) {
+        const line = serialBuffer.slice(0, newline).trim();
+        serialBuffer = serialBuffer.slice(newline + 1);
+        processSerialLine(line);
+      }
+    }
+
+    async function readSerialLoop() {
+      const decoder = new TextDecoder();
+      while (serialPort && serialPort.readable && !serialAbort?.signal.aborted) {
+        serialReader = serialPort.readable.getReader();
+        try {
+          while (!serialAbort?.signal.aborted) {
+            const { value, done } = await serialReader.read();
+            if (done) break;
+            serialBuffer += decoder.decode(value, { stream: true });
+            drainSerialBuffer();
+          }
+        } catch (err) {
+          if (serialAbort?.signal.aborted) break;
+          console.error("Serial read error:", err);
+          setSerialStatus("Verbindung unterbrochen.", true);
+          serialConnected = false;
+          el("serial-badge").classList.remove("is-visible");
+          break;
+        } finally {
+          serialReader.releaseLock();
+          serialReader = null;
+        }
+      }
+    }
+
+    async function connectSerial() {
+      if (!("serial" in navigator)) {
+        setSerialStatus("Web Serial wird in diesem Browser nicht unterstützt (Chrome/Edge nötig).", true);
+        return;
+      }
+
+      const btn = el("serial-connect");
+      btn.disabled = true;
+      setSerialStatus("Port wird geöffnet …");
+
+      try {
+        serialPort = await navigator.serial.requestPort();
+        serialAbort = new AbortController();
+        await serialPort.open({ baudRate: SERIAL_BAUD });
+        serialConnected = true;
+        setSerialStatus("Verbunden.");
+        hideSerialOverlay();
+        readSerialLoop();
+      } catch (err) {
+        if (err.name !== "NotFoundError") {
+          console.error("Serial connect error:", err);
+          setSerialStatus("Verbindung fehlgeschlagen: " + err.message, true);
+        } else {
+          setSerialStatus("");
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    el("serial-connect").addEventListener("click", connectSerial);
+    el("serial-skip").addEventListener("click", hideSerialOverlay);
+
+    const PIZZA_SETTLE_MS = 680;
+    const GYROS_SETTLE_MS = 920;
+    const SUSHI_PIECE_STAGGER_MS = 100;
+    let sushiEffectGen = 0;
+    let sushiRevealTimers = [];
+
+    function stopPastaEffects() {
+      pastaEffectGen++;
+      stopPlateSteam();
+    }
+
+    function plateHeatFlow(now, state, ny) {
+      const t = now * 0.000038 + state.phase;
+      const n1 = steamNoise.fbm(0.42 + t * 0.85, ny * 2.8 - t * 0.55, 4);
+      const n2 = steamNoise.fbm(0.55 - t * 0.42, ny * 4.6 + t * 0.33, 3);
+      const n3 = steamNoise.fbm(0.38 + state.lean, ny * 6.2 - t * 0.2, 2);
+      const height = 1 - ny;
+      const bulge = (n2 - 0.1) * state.driftStrength * 0.72;
+      const pinch = Math.sin(t * 1.7 + ny * 4.2) * 0.06;
+      const rise = state.upward * (0.68 + height * 0.82);
+      return {
+        fx: bulge + n3 * state.turbulence * 0.42 + state.lean * 0.018 + pinch,
+        fy: -rise + (n1 - 0.05) * state.turbulence * 0.28,
+        swell: n2
+      };
+    }
+
+    function stopPlateHeat() {
+      plateHeatGen++;
+      if (plateHeatFrame) {
+        cancelAnimationFrame(plateHeatFrame);
+        plateHeatFrame = null;
+      }
+    }
+
+    function startPlateHeatShimmer(plate) {
+      const offset = el("plate-heat-offset");
+      const disp = el("plate-heat-displacement");
+      const shimmerEl = plate && plate.querySelector(".plate-heat-shimmer");
+      if (!disp || !offset || !shimmerEl) return;
+      const gen = plateHeatGen;
+      const cfg = PLATE_HEAT;
+      const state = {
+        phase: Math.random() * Math.PI * 2,
+        lean: Math.random() * 2 - 1,
+        driftStrength: cfg.driftStrength,
+        turbulence: cfg.turbulence,
+        upward: cfg.upward,
+        vx: 0,
+        vy: 0,
+        px: Math.random() * Math.PI * 2,
+        py: Math.random() * Math.PI * 2
+      };
+      let smoothScale = cfg.scaleBase;
+      let lastNow = performance.now();
+
+      const tick = (now) => {
+        if (gen !== plateHeatGen) return;
+
+        const dt = Math.min(cfg.dtCap, (now - lastNow) / 1000);
+        lastNow = now;
+
+        const flow = plateHeatFlow(now, state, cfg.ny);
+        const targetVx = flow.fx * cfg.dxGain;
+        const targetVy = flow.fy * cfg.dyGain;
+
+        state.vx += (targetVx - state.vx) * cfg.drag * dt;
+        state.vy += (targetVy - state.vy) * cfg.drag * dt;
+        state.px += state.vx * dt * 0.014;
+        state.py += state.vy * dt * 0.014;
+
+        const dx =
+          Math.sin(state.px * 0.92 + state.phase) * cfg.offsetRangeX * 0.62 +
+          Math.sin(state.px * 1.48 + state.phase * 1.25) * cfg.offsetRangeX * 0.38;
+        const dy =
+          Math.sin(state.py * 0.81 + state.phase * 0.72) * cfg.offsetRangeY * 0.58 +
+          Math.cos(state.px * 0.44 + state.py * 0.36 + state.phase) * cfg.offsetRangeY * 0.42;
+
+        const targetScale =
+          cfg.scaleBase + cfg.scaleAmp * (0.82 + (flow.swell - 0.05) * 0.55);
+        smoothScale += (targetScale - smoothScale) * cfg.scaleLerp;
+
+        disp.setAttribute("scale", smoothScale.toFixed(2));
+        offset.setAttribute("dx", dx.toFixed(2));
+        offset.setAttribute("dy", dy.toFixed(2));
+
+        plateHeatFrame = requestAnimationFrame(tick);
+      };
+      plateHeatFrame = requestAnimationFrame(tick);
+    }
+
+    function clearPizzaTimeouts() {
+      pizzaTimeouts.forEach(clearTimeout);
+      pizzaTimeouts = [];
+    }
+
+    function stopPizzaEffects() {
+      pizzaEffectGen++;
+      clearPizzaTimeouts();
+      stopPlateHeat();
+      stopPlateSteam();
+    }
+
+    function startPizzaSequence(plate) {
+      const gen = pizzaEffectGen;
+      const settle = plate.querySelector(".plate-pizza-settle");
+      if (!settle) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!reduced && plate.querySelector(".plate-heat-shimmer")) {
+        startPlateHeatShimmer(plate);
+      }
+
+      settle.classList.remove("pizza-settle-active");
+      void settle.offsetWidth;
+      if (!reduced) settle.classList.add("pizza-settle-active");
+
+      const steamDelay = reduced ? 120 : PIZZA_SETTLE_MS;
+      const steamTimer = setTimeout(() => {
+        if (gen !== pizzaEffectGen) return;
+        startPlateSteam("pizza", plate);
+      }, steamDelay);
+      pizzaTimeouts.push(steamTimer);
+    }
+
+    function clearGyrosTimeouts() {
+      gyrosTimeouts.forEach(clearTimeout);
+      gyrosTimeouts = [];
+    }
+
+    function stopGyrosEffects() {
+      gyrosEffectGen++;
+      clearGyrosTimeouts();
+      stopPlateSteam();
+    }
+
+    function startGyrosSequence(plate) {
+      const gen = gyrosEffectGen;
+      const settle = plate.querySelector(".plate-gyros-settle");
+      if (!settle) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      settle.classList.remove("gyros-settle-active");
+      void settle.offsetWidth;
+      if (!reduced) settle.classList.add("gyros-settle-active");
+
+      const smokeDelay = reduced ? 120 : GYROS_SETTLE_MS;
+      const smokeTimer = setTimeout(() => {
+        if (gen !== gyrosEffectGen) return;
+        startPlateSteam("gyros", plate);
+      }, smokeDelay);
+      gyrosTimeouts.push(smokeTimer);
+    }
+
+    function clearSushiRevealTimers() {
+      sushiRevealTimers.forEach(clearTimeout);
+      sushiRevealTimers = [];
+    }
+
+    function stopSushiEffects() {
+      sushiEffectGen++;
+      clearSushiRevealTimers();
+      const plate = el("plate");
+      if (plate) {
+        plate.classList.remove("is-sushi-animating");
+        plate.dataset.sushiAnimRequested = "0";
+      }
+    }
+
+    function sushiSvgUrlFor(imageUrl) {
+      return imageUrl.replace(/\.png$/i, ".svg");
+    }
+
+    function isClipMaskPlatterSvg(svg) {
+      const pieces = svg.querySelectorAll(".sushi-piece");
+      if (!pieces.length) return false;
+      const vb = svg.viewBox.baseVal;
+      const fullW = vb.width || Number(svg.getAttribute("width")) || 0;
+      if (!fullW) return false;
+      return [...pieces].every((piece) => {
+        const image = piece.querySelector("image");
+        if (!image) return false;
+        const iw = Number(image.getAttribute("width")) || 0;
+        return iw >= fullW * 0.85 && piece.hasAttribute("clip-path");
+      });
+    }
+
+    function isVectorSushiSvg(svg) {
+      if (!svg || isClipMaskPlatterSvg(svg)) return false;
+      const pieces = svg.querySelectorAll(".sushi-piece");
+      if (!pieces.length) return false;
+      return [...pieces].some((piece) =>
+        piece.querySelector("path, polygon, polyline, circle, rect, ellipse, use")
+      );
+    }
+
+    function fixSushiSvgImageHrefs(svg) {
+      svg.querySelectorAll("image").forEach((image) => {
+        const href = image.getAttribute("href") || image.getAttribute("xlink:href") || "";
+        if (!href || href.startsWith("images/") || href.startsWith("/") || href.startsWith("http")) return;
+        image.setAttribute("href", `images/${href}`);
+        image.setAttribute("xlink:href", `images/${href}`);
+      });
+    }
+
+    function sushiPieceCentroid(node) {
+      try {
+        const box = node.getBBox();
+        return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      } catch (_) {
+        return { x: 0, y: 0 };
+      }
+    }
+
+    function sortSushiPieces(pieces, svg) {
+      const list = [...pieces];
+      const hasOrder = list.every((piece) => piece.dataset.order !== undefined && piece.dataset.order !== "");
+      if (hasOrder) {
+        return list.sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
+      }
+      const vb = svg.viewBox.baseVal;
+      const cx = vb.width / 2;
+      const cy = vb.height / 2;
+      return list.sort((a, b) => {
+        const ca = sushiPieceCentroid(a);
+        const cb = sushiPieceCentroid(b);
+        const ra = Math.hypot(ca.x - cx, ca.y - cy);
+        const rb = Math.hypot(cb.x - cx, cb.y - cy);
+        const aa = (Math.atan2(ca.y - cy, ca.x - cx) * 180) / Math.PI;
+        const ab = (Math.atan2(cb.y - cy, cb.x - cx) * 180) / Math.PI;
+        const na = ((aa % 360) + 360) % 360;
+        const nb = ((ab % 360) + 360) % 360;
+        if (Math.abs(ra - rb) > 36) return rb - ra;
+        return na - nb;
+      });
+    }
+
+    function prepareSushiPieces(svg) {
+      let pieces = [...svg.querySelectorAll(".sushi-piece")];
+      if (!pieces.length) {
+        const rootGroup = svg.querySelector("g");
+        if (rootGroup) {
+          pieces = [...rootGroup.children].filter((node) => node.tagName.toLowerCase() === "g");
+          pieces.forEach((piece, index) => {
+            piece.classList.add("sushi-piece");
+            if (!piece.dataset.order) piece.dataset.order = String(index + 1);
+          });
+        }
+      }
+      pieces = sortSushiPieces(pieces, svg);
+      pieces.forEach((piece, index) => {
+        piece.classList.remove("is-visible");
+        piece.style.transitionDelay = "0ms";
+        if (!piece.id) piece.id = `sushi-piece-${index + 1}`;
+        if (!piece.dataset.order) piece.dataset.order = String(index + 1);
+      });
+      return pieces;
+    }
+
+    function revealSushiPieces(svg, pieces, gen) {
+      const plate = svg.closest(".plate--sushi");
+      if (!plate || gen !== sushiEffectGen) return;
+      plate.classList.add("is-sushi-animating");
+      pieces.forEach((piece, index) => {
+        const timer = setTimeout(() => {
+          if (gen !== sushiEffectGen) return;
+          piece.classList.add("is-visible");
+        }, index * SUSHI_PIECE_STAGGER_MS);
+        sushiRevealTimers.push(timer);
+      });
+    }
+
+    function whenSushiPlateVisible(callback) {
+      const app = el("app-content");
+      const tick = () => {
+        const entranceActive = app.classList.contains("is-entrance");
+        const plateVisible =
+          app.classList.contains("is-enter-plate") ||
+          app.classList.contains("is-settled") ||
+          !entranceActive;
+        if (plateVisible) {
+          callback();
+          return;
+        }
+        requestAnimationFrame(tick);
+      };
+      tick();
+    }
+
+    function markSushiAnimationRequested(plate) {
+      if (plate) plate.dataset.sushiAnimRequested = "1";
+    }
+
+    function tryStartSushiPlatterAnimation(plate) {
+      if (!plate || plate.dataset.sushiAnimRequested !== "1") return false;
+      startSushiSequence(plate);
+      return true;
+    }
+
+    function startSushiSequence(plate) {
+      const svg = plate.querySelector(".plate-sushi-svg");
+      const settle = plate.querySelector(".plate-sushi-settle");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (svg && isVectorSushiSvg(svg)) {
+        startSushiPlatterAnimation(svg);
+        return;
+      }
+
+      if (!settle) return;
+      settle.classList.remove("sushi-settle-active");
+      void settle.offsetWidth;
+      if (!reduced) settle.classList.add("sushi-settle-active");
+    }
+
+    function startSushiPlatterAnimation(svg) {
+      const gen = sushiEffectGen;
+      const pieces = prepareSushiPieces(svg);
+      if (!pieces.length) return;
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        pieces.forEach((piece) => piece.classList.add("is-visible"));
+        svg.closest(".plate--sushi")?.classList.add("is-sushi-animating");
+        return;
+      }
+
+      const run = () => {
+        if (gen !== sushiEffectGen) return;
+        revealSushiPieces(svg, pieces, gen);
+      };
+
+      whenSushiPlateVisible(() => {
+        if (gen !== sushiEffectGen) return;
+        requestAnimationFrame(() => {
+          if (gen !== sushiEffectGen) return;
+          run();
+          const safetyTimer = setTimeout(() => {
+            if (gen !== sushiEffectGen) return;
+            pieces.forEach((piece) => piece.classList.add("is-visible"));
+            svg.closest(".plate--sushi")?.classList.add("is-sushi-animating");
+          }, pieces.length * SUSHI_PIECE_STAGGER_MS + 1200);
+          sushiRevealTimers.push(safetyTimer);
+        });
+      });
+    }
+
+    function clearWokTimeouts() {
+      wokTimeouts.forEach(clearTimeout);
+      wokTimeouts = [];
+    }
+
+    function stopWokEffects() {
+      wokEffectGen++;
+      clearWokTimeouts();
+      stopPlateSteam();
+    }
+
+    function startWokSequence(plate) {
+      const settle = plate.querySelector(".plate-wok-settle");
+      if (settle) {
+        settle.classList.remove("wok-swing-active");
+        void settle.offsetWidth;
+        settle.classList.add("wok-swing-active");
+      }
+      startPlateSteam("wok", plate);
+    }
+
+    function stopPhoEffects() {
+      phoEffectGen++;
+      stopPlateHeat();
+      stopPlateSteam();
+    }
+
+    function startPhoSequence(plate) {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduced) startPlateHeatShimmer(plate);
+      startPlateSteam("pho", plate);
+    }
+
+    function plateImagePositionFor(url) {
+      return PLATE_IMAGE_POSITION[url] ?? "center center";
+    }
+
+    function applyPlateBg(node, url, scale) {
+      node.classList.add("plate-bg-layer");
+      node.style.backgroundImage = `url("${url}")`;
+      node.style.backgroundSize = `auto ${(scale * 100).toFixed(2)}%`;
+      node.style.backgroundPosition = plateImagePositionFor(url);
+      node.style.backgroundRepeat = "no-repeat";
+    }
+
+    function setupWokPlate(plate, url, scale, deferEffects = false) {
+      stopPhoEffects();
+      stopPastaEffects();
+      stopPizzaEffects();
+      stopGyrosEffects();
+      stopSushiEffects();
+      plate.className = "plate plate--wok";
+      plate.innerHTML =
+        `<div class="plate-wok-settle">` +
+          `<div class="plate-media">` +
+            `<div class="plate-bg"></div>` +
+          `</div>` +
+        `</div>` +
+        plateSteamMarkup("wok");
+      applyPlateBg(plate.querySelector(".plate-bg"), url, scale);
+      wokEffectGen++;
+      if (!deferEffects) startWokSequence(plate);
+    }
+
+    function setupPhoPlate(plate, url, scale, deferEffects = false) {
+      stopWokEffects();
+      stopPastaEffects();
+      stopPizzaEffects();
+      stopGyrosEffects();
+      stopSushiEffects();
+      plate.className = "plate plate--pho";
+      plate.innerHTML =
+        `<div class="plate-media">` +
+          `<div class="plate-bg"></div>` +
+          `<div class="plate-heat-shimmer"></div>` +
+        `</div>` +
+        plateSteamMarkup("pho");
+      applyPlateBg(plate.querySelector(".plate-bg"), url, scale);
+      applyPlateBg(plate.querySelector(".plate-heat-shimmer"), url, scale);
+      phoEffectGen++;
+      if (!deferEffects) startPhoSequence(plate);
+    }
+
+    function setupPastaPlate(plate, url, scale, deferEffects = false) {
+      stopPhoEffects();
+      stopWokEffects();
+      stopPastaEffects();
+      stopPizzaEffects();
+      stopGyrosEffects();
+      stopSushiEffects();
+      plate.className = "plate plate--pasta";
+      plate.innerHTML =
+        `<div class="plate-media">` +
+          `<div class="plate-bg"></div>` +
+        `</div>` +
+        plateSteamMarkup("pasta");
+      applyPlateBg(plate.querySelector(".plate-bg"), url, scale);
+      pastaEffectGen++;
+      if (!deferEffects) startPlateSteam("pasta", plate);
+    }
+
+    function setupPizzaPlate(plate, url, scale, deferEffects = false, withHeat = false) {
+      stopPhoEffects();
+      stopWokEffects();
+      stopPastaEffects();
+      stopPizzaEffects();
+      stopGyrosEffects();
+      stopSushiEffects();
+      plate.className = "plate plate--pizza";
+      plate.innerHTML =
+        `<div class="plate-pizza-settle">` +
+          `<div class="plate-media">` +
+            `<div class="plate-bg"></div>` +
+            (withHeat ? `<div class="plate-heat-shimmer"></div>` : "") +
+          `</div>` +
+        `</div>` +
+        plateSteamMarkup("pizza");
+      applyPlateBg(plate.querySelector(".plate-bg"), url, scale);
+      const heatEl = plate.querySelector(".plate-heat-shimmer");
+      if (heatEl) applyPlateBg(heatEl, url, scale);
+      if (!deferEffects) startPizzaSequence(plate);
+    }
+
+    function setupGyrosPlate(plate, url, scale, deferEffects = false) {
+      stopPhoEffects();
+      stopWokEffects();
+      stopPastaEffects();
+      stopPizzaEffects();
+      stopGyrosEffects();
+      stopSushiEffects();
+      plate.className = "plate plate--gyros";
+      if (url === "images/gyros-germanized-new.png") plate.classList.add("is-cropped-bottom");
+      if (url === "images/gyros-original-new.png") plate.classList.add("is-sharpened");
+      plate.innerHTML =
+        `<div class="plate-gyros-settle">` +
+          `<div class="plate-media">` +
+            `<div class="plate-bg"></div>` +
+          `</div>` +
+        `</div>` +
+        plateSteamMarkup("gyros");
+      applyPlateBg(plate.querySelector(".plate-bg"), url, scale);
+      if (!deferEffects) startGyrosSequence(plate);
+    }
+
+    function setupSushiPlate(plate, url, scale, deferEffects = false) {
+      stopPhoEffects();
+      stopWokEffects();
+      stopPastaEffects();
+      stopPizzaEffects();
+      stopGyrosEffects();
+      stopSushiEffects();
+      plate.className = "plate plate--sushi";
+      if (url === "images/sushi-germanized.png") plate.classList.add("is-sharpened");
+      if (url === "images/sushi-original.png") {
+        plate.classList.add("is-shifted");
+        plate.classList.add("is-sharpened");
+        plate.style.setProperty("--sushi-shift-x", "5px");
+        plate.style.setProperty("--sushi-shift-y", "-5px");
+      }
+      plate.style.backgroundImage = "none";
+      plate.style.backgroundSize = "";
+      plate.style.backgroundPosition = "";
+      plate.textContent = "";
+      const pct = (scale * 100).toFixed(2);
+      const svgUrl = sushiSvgUrlFor(url);
+      const gen = sushiEffectGen;
+      plate.dataset.sushiAnimRequested = deferEffects ? "0" : "1";
+      plate.innerHTML =
+        `<div class="plate-sushi-settle">` +
+          `<div class="plate-media">` +
+            `<img class="plate-img" src="${url}" alt="">` +
+          `</div>` +
+        `</div>`;
+      const settle = plate.querySelector(".plate-sushi-settle");
+      settle.style.width = `${pct}%`;
+      settle.style.height = `${pct}%`;
+
+      fetch(svgUrl)
+        .then((res) => (res.ok ? res.text() : Promise.reject(new Error("svg missing"))))
+        .then((markup) => {
+          if (gen !== sushiEffectGen) return;
+          const doc = new DOMParser().parseFromString(markup, "image/svg+xml");
+          const svg = doc.documentElement;
+          if (svg.querySelector("parsererror") || !isVectorSushiSvg(svg)) return;
+
+          const media = plate.querySelector(".plate-media");
+          if (!media) return;
+          media.innerHTML = "";
+          svg.classList.add("plate-sushi-svg");
+          fixSushiSvgImageHrefs(svg);
+          media.appendChild(svg);
+          prepareSushiPieces(svg);
+          if (plate.dataset.sushiAnimRequested === "1") {
+            startSushiPlatterAnimation(svg);
+          }
+        })
+        .catch(() => {});
+
+      if (!deferEffects) startSushiSequence(plate);
+    }
+
+    function setupPlainPlate(plate, url, scale, placeholder, emoji, deferEffects = false) {
+      stopPhoEffects();
+      stopWokEffects();
+      stopPastaEffects();
+      stopPizzaEffects();
+      stopGyrosEffects();
+      stopSushiEffects();
+      plate.innerHTML = "";
+      if (placeholder) {
+        plate.className = "plate placeholder";
+        plate.style.backgroundImage = "none";
+        plate.style.backgroundSize = "cover";
+        plate.textContent = emoji;
+      } else {
+        plate.className = "plate plate--default";
+        plate.innerHTML =
+          `<div class="plate-media"><div class="plate-bg"></div></div>` +
+          plateSteamMarkup("default");
+        applyPlateBg(plate.querySelector(".plate-bg"), url, scale);
+        plate.textContent = "";
+        if (!deferEffects) startPlateSteam("default", plate);
+      }
+    }
+
+    function startPlateEffects(d) {
+      const plate = el("plate");
+      const g = germanized && d.germanized ? d.germanized : null;
+      const plateImg = g && g.image ? g.image : d.image;
+      if (!plateImg) return;
+
+      if (d.title === "Pho") {
+        startPhoSequence(plate);
+      } else if (d.title === "Fried Noodles") {
+        startWokSequence(plate);
+      } else if (d.title === "Pasta") {
+        startPlateSteam("pasta", plate);
+      } else if (d.title === "Pizza") {
+        startPizzaSequence(plate);
+      } else if (d.title === "Gyros") {
+        startGyrosSequence(plate);
+      } else if (d.title === "Sushi") {
+        markSushiAnimationRequested(plate);
+        tryStartSushiPlatterAnimation(plate);
+      }
+    }
+
+    function setupPlateForDish(d, g, opts = {}) {
+      const deferEffects = opts.deferEffects === true;
+      const plate = el("plate");
+      const plateImg = g && g.image ? g.image : d.image;
+      const plateScale = plateImageScaleFor(plateImg);
+      const isPho = d.title === "Pho" && plateImg;
+      const isWok = d.title === "Fried Noodles" && plateImg;
+      const isPasta = d.title === "Pasta" && plateImg;
+      const isPizza = d.title === "Pizza" && plateImg;
+      const isGyros = d.title === "Gyros" && plateImg;
+      const isSushi = d.title === "Sushi" && plateImg;
+
+      if (isPho) {
+        setupPhoPlate(plate, plateImg, plateScale, deferEffects);
+      } else if (isWok) {
+        setupWokPlate(plate, plateImg, plateScale, deferEffects);
+      } else if (isPasta) {
+        setupPastaPlate(plate, plateImg, plateScale, deferEffects);
+      } else if (isPizza) {
+        setupPizzaPlate(plate, plateImg, plateScale, deferEffects, d.year === 2020);
+      } else if (isGyros) {
+        setupGyrosPlate(plate, plateImg, plateScale, deferEffects);
+      } else if (isSushi) {
+        setupSushiPlate(plate, plateImg, plateScale, deferEffects);
+      } else if (plateImg) {
+        setupPlainPlate(plate, plateImg, plateScale, false, d.emoji, deferEffects);
+      } else {
+        setupPlainPlate(plate, null, 1, true, d.emoji);
+      }
+    }
+
+    function formatNoteHtml(note) {
+      const lines = Array.isArray(note) ? note : [note];
+      return lines.map((line) => `<span class="note-line">${line}</span>`).join("");
+    }
+
+    function renderDots() {
+      const host = el("dish-dots");
+      if (!host) return;
+      const pool = indicesForYear(getActiveYear());
+      const activePos = pool.indexOf(current);
+      host.innerHTML = pool
+        .map((_, i) => `<span class="dish-dot${i === activePos ? " active" : ""}"></span>`)
+        .join("");
+    }
+
+    function render(opts = {}) {
+      const deferReveal = opts.deferReveal === true;
+      const deferPlate = opts.deferPlate === true;
+      const deferEntrance = opts.deferEntrance === true;
+      // On a germanized/original toggle the bubble content is identical, so keep
+      // an already-revealed bubble in place instead of hiding + re-typing it.
+      const keepBubble = opts.keepBubble === true;
+      const d = dishes[current];
+      renderDots();
+
+      if (!keepBubble) el("app-content").classList.remove("is-bubble-locked");
+
+      // When the toggle is on the right and the dish provides a dedicated
+      // germanized recipe, use it (different ingredients, amounts and image).
+      const g = germanized && d.germanized ? d.germanized : null;
+
+      el("card-title").textContent = d.title;
+      el("card-native").textContent = d.native;
+      el("card-eyebrow").textContent = germanized ? "germanized" : "original";
+      if (!keepBubble) {
+        resetGreetTypewriterStyles();
+        el("greet-native").textContent = d.greetNative;
+        el("greet-en").textContent = d.greetEn || "Enjoy your meal";
+        el("note").innerHTML = formatNoteHtml(d.note);
+      }
+
+      const ingRows = g
+        ? g.ingredients
+        : d.ingredients.map((row) => (row.length === 3 ? [row[0], row[2]] : row));
+      const optItems = g
+        ? g.optional.map((o) => (Array.isArray(o) ? o : [o, false]))
+        : d.optional.map((o) => (Array.isArray(o) ? [o[0], false] : [o, false]));
+
+      if (deferReveal || deferEntrance) {
+        el("ing-list").innerHTML = "";
+        el("optional").innerHTML = "";
+        renderStats(d.stats, true);
+        if (!deferPlate) {
+          setupPlateForDish(d, g, { deferEffects: true });
+        }
+        return;
+      }
+
+      if (!appVisible) {
+        if (!deferPlate) {
+          setupPlateForDish(d, g);
+        }
+        startTypewriter(ingRows, optItems);
+        renderStats(d.stats);
+        return;
+      }
+
+      if (!keepBubble) renderStats(d.stats, true);
+      el("ing-list").innerHTML = "";
+      el("optional").innerHTML = "";
+      if (!deferPlate) {
+        setupPlateForDish(d, g, { deferEffects: true });
+      }
+
+      runEntranceSequence({
+        mode: "content",
+        dish: d,
+        ingRows,
+        optItems,
+        deferPlateEffects: false,
+        keepBubble
+      });
+    }
+
+    function getActiveYear() {
+      const y = dishes[current].year;
+      if (y) return y;
+      const btn = document.querySelector(".year.active");
+      return btn ? Number(btn.dataset.year) : 2000;
+    }
+
+    function indicesForYear(year) {
+      return dishes.map((d, i) => i).filter((i) => dishes[i].year === year);
+    }
+
+    function go(step) {
+      const pool = indicesForYear(getActiveYear());
+      if (!pool.length) return;
+      const pos = pool.indexOf(current);
+      const next = pos < 0 ? 0 : (pos + step + pool.length) % pool.length;
+      current = pool[next];
+      render();
+      resetIdleTimer();
+    }
+
+    el("prev").addEventListener("click", () => go(-1));
+    el("next").addEventListener("click", () => go(1));
+    document.addEventListener("keydown", (e) => {
+      if (!appVisible) return;
+      if (e.key === "ArrowLeft") go(-1);
+      if (e.key === "ArrowRight") go(1);
+    });
+
+    el("lang-toggle").addEventListener("click", () => {
+      germanized = !germanized;
+      el("lang-toggle").setAttribute("aria-pressed", String(germanized));
+      el("lang-label").textContent = germanized ? "Germanized" : "Original";
+      render({ keepBubble: bubbleRevealed && bubbleTyped });
+    });
+
+    el("years").addEventListener("click", (e) => {
+      const btn = e.target.closest(".year");
+      if (!btn) return;
+      typewriterGen++;
+      counterGen++;
+      const app = el("app-content");
+      app.classList.remove("is-entrance-full");
+      app.classList.add("is-enter-years");
+      document.querySelectorAll(".year").forEach((y) => y.classList.remove("active"));
+      btn.classList.add("active");
+      const year = Number(btn.dataset.year);
+      const pool = indicesForYear(year);
+      if (pool.length) {
+        current = pool[pool.length - 1];
+        render();
+      }
+      resetIdleTimer();
+    });
+
+    // Draw the dotted leader on the LAST line of each ingredient name, between
+    // the name and the right-aligned amount. Measuring per-line handles names
+    // that wrap (e.g. "Rice noodles (bánh phở)") so the leader never collapses.
+    function formatStatCount(value) {
+      return Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function parseStatCount(text) {
+      const match = text.match(/^([\d.]+)\s/);
+      if (!match) return null;
+      return parseInt(match[1].replace(/\./g, ""), 10);
+    }
+
+    function formatStatHtml(icon, text) {
+      if (Array.isArray(text)) {
+        return `<span class="stat-lines">${text.map((line) => `<span class="stat-line">${line}</span>`).join("")}</span>`;
+      }
+      if (icon === "people") {
+        const match = text.match(/^([\d.]+)\s+people of\s+(.+)$/i);
+        if (match) {
+          const value = parseStatCount(text);
+          return `<span class="stat-lines"><span class="stat-line">${formatStatCount(value)} people of</span><span class="stat-line">${match[2]}</span></span>`;
+        }
+      }
+      if (icon === "passport") {
+        const match = text.match(/^([\d.]+)\s+people hold\s+(.+)$/i);
+        if (match) {
+          const value = parseStatCount(text);
+          return `<span class="stat-lines"><span class="stat-line">${formatStatCount(value)} people hold</span><span class="stat-line">${match[2]}</span></span>`;
+        }
+      }
+      if (icon === "store") {
+        const match = text.match(/^First\s+(.+?)\s+restaurants:\s+(\d+)$/i);
+        if (match) {
+          return `<span class="stat-lines"><span class="stat-line">First ${match[1]}</span><span class="stat-line">restaurants: ${match[2]}</span></span>`;
+        }
+      }
+      if (icon === "pan") {
+        const match = text.match(/^Typical meal:\s+(.+)$/i);
+        if (match) {
+          const lineSplit = match[1].match(/^(.+?)\s\|\s(.+)$/);
+          if (lineSplit) {
+            return `<span class="stat-lines"><span class="stat-line">Typical meal:</span><span class="stat-line">${lineSplit[1]}</span><span class="stat-line">${lineSplit[2]}</span></span>`;
+          }
+          const andSplit = match[1].match(/^(.+?)\s+and\s+(.+)$/i);
+          if (andSplit) {
+            return `<span class="stat-lines"><span class="stat-line">Typical meal:</span><span class="stat-line">${andSplit[1]}</span><span class="stat-line">and ${andSplit[2]}</span></span>`;
+          }
+          return `<span class="stat-lines"><span class="stat-line">Typical meal:</span><span class="stat-line stat-line--wrap">${match[1]}</span></span>`;
+        }
+      }
+      return `<span class="stat-lines"><span class="stat-line">${text}</span></span>`;
+    }
+
+    function resetGreetTypewriterStyles() {
+      const titles = el("greet-titles");
+      if (titles) titles.style.minWidth = "";
+    }
+
+    function prepareGreetForTypewriter(node) {
+      if (!node) return;
+      const text = node.textContent;
+      if (!text) return;
+      node.dataset.bubbleText = text;
+      node.textContent = "";
+    }
+
+    function lockGreetTitlesWidth() {
+      const titles = el("greet-titles");
+      const native = el("greet-native");
+      const en = el("greet-en");
+      if (!titles || !native) return;
+
+      const nativeText = native.dataset.bubbleText || native.textContent;
+      const enText = en ? (en.dataset.bubbleText || en.textContent) : "";
+      const savedNative = native.textContent;
+      const savedEn = en ? en.textContent : "";
+
+      native.textContent = nativeText;
+      if (en) en.textContent = enText;
+      titles.style.minWidth = titles.offsetWidth + "px";
+      native.textContent = savedNative;
+      if (en) en.textContent = savedEn;
+    }
+
+    function prepareBubbleTypewriter() {
+      bubbleTyped = false;
+      prepareGreetForTypewriter(el("greet-native"));
+      prepareGreetForTypewriter(el("greet-en"));
+      lockGreetTitlesWidth();
+      const typables = [
+        ...el("stats").querySelectorAll(".stat-line"),
+        ...el("note").querySelectorAll(".note-line")
+      ];
+      typables.forEach((node) => {
+        if (!node) return;
+        node.dataset.bubbleText = node.textContent;
+        node.textContent = "";
+      });
+    }
+
+    function getBubbleTypeParts() {
+      const typables = [
+        el("greet-native"),
+        el("greet-en"),
+        ...el("stats").querySelectorAll(".stat-line"),
+        ...el("note").querySelectorAll(".note-line")
+      ];
+      return typables
+        .filter(Boolean)
+        .map((node) => ({
+          el: node,
+          text: node.dataset.bubbleText || node.textContent
+        }))
+        .filter((part) => part.text);
+    }
+
+    function renderStats(stats, deferTypewriter) {
+      counterGen++;
+      const gen = counterGen;
+      el("stats").innerHTML = stats.map(([icon, text]) =>
+        `<div class="stat">${ICONS[icon]}<span>${formatStatHtml(icon, text)}</span></div>`
+      ).join("");
+      if (deferTypewriter) {
+        prepareBubbleTypewriter();
+      } else {
+        animateBubbleTypewriter(gen);
+      }
+    }
+
+    async function animateBubbleTypewriter(gen) {
+      const bubbleEl = el("bubble");
+      const parts = getBubbleTypeParts();
+      if (!parts.length) return;
+
+      bubbleTyped = false;
+
+      if (prefersReducedMotion()) {
+        parts.forEach((part) => { part.el.textContent = part.text; });
+        resetGreetTypewriterStyles();
+        bubbleTyped = true;
+        return;
+      }
+
+      parts.forEach((part) => { part.el.textContent = ""; });
+      bubbleEl.classList.add("is-typing");
+
+      for (const part of parts) {
+        if (gen !== counterGen) {
+          bubbleEl.classList.remove("is-typing");
+          return;
+        }
+        part.el.classList.add("is-bubble-typing");
+        if (!(await typeSmooth(part.el, part.text, () => gen === counterGen))) {
+          bubbleEl.classList.remove("is-typing");
+          return;
+        }
+        part.el.classList.remove("is-bubble-typing");
+        await waitMs(RECEIPT_LINE_FEED_MS * 0.5);
+      }
+
+      resetGreetTypewriterStyles();
+      bubbleEl.classList.remove("is-typing");
+      bubbleTyped = true;
+    }
+
+    function buildRecipeDOM(lines, optItems, listEl, optEl) {
+      listEl.innerHTML = lines.map(([name, amt]) => `
+        <li>
+          <span class="name">${name}</span> <span class="amt">${amt}</span>
+        </li>`).join("");
+      optEl.innerHTML =
+        `<span class="opt-head">optional:</span>` +
+        optItems
+          .map(([name, hl]) => `<span${hl ? ' class="opt-hl"' : ""}>${name}</span>`)
+          .join("<br>");
+    }
+
+    function measureRowLayout(li) {
+      drawLeaderForLi(li);
+      const amtEl = li.querySelector(".amt");
+      const amtWidth = amtEl.offsetWidth;
+      return {
+        minHeight: li.offsetHeight,
+        amtWidth,
+        amtLeft: li.offsetWidth - amtWidth
+      };
+    }
+
+    function measureIngredientRows(listEl) {
+      const rows = [];
+      listEl.querySelectorAll("li").forEach((li) => {
+        const name = li.querySelector(".name").textContent;
+        const amt = li.querySelector(".amt").textContent;
+        rows.push({ li, name, amt, ...measureRowLayout(li) });
+      });
+      return rows;
+    }
+
+    function prepareOptionalTypewriter(optEl) {
+      const optHead = optEl.querySelector(".opt-head");
+      const optParts = [{ el: optHead, text: optHead.textContent }];
+      optEl.querySelectorAll("span:not(.opt-head)").forEach((span) => {
+        optParts.push({ el: span, text: span.textContent });
+        span.textContent = "";
+      });
+      optEl.style.minHeight = optEl.offsetHeight + "px";
+      optHead.textContent = "";
+      return optParts;
+    }
+
+    function initPrintRow(row) {
+      const { li, name, amt, minHeight, amtWidth } = row;
+      li.classList.remove("is-settled", "is-cursor-name", "is-cursor-amt");
+      li.classList.add("is-printing");
+      li.style.minHeight = minHeight + "px";
+      li.innerHTML = `<span class="name"></span><span class="lead"></span><span class="amt is-amt-ghost"></span>`;
+      const nameEl = li.querySelector(".name");
+      const leadEl = li.querySelector(".lead");
+      const amtEl = li.querySelector(".amt");
+      leadEl.style.display = "none";
+      leadEl.style.width = "0px";
+      amtEl.textContent = amt;
+      amtEl.style.width = amtWidth + "px";
+      nameEl.textContent = "";
+      return { nameEl, leadEl, amtEl };
+    }
+
+    function markRowSettled(li) {
+      li.classList.remove("is-printing", "is-cursor-name", "is-cursor-amt");
+      li.classList.add("is-settled");
+      const amtEl = li.querySelector(".amt");
+      if (!amtEl) return;
+      amtEl.classList.remove("is-amt-ghost");
+      amtEl.style.left = "";
+      amtEl.style.right = "";
+      amtEl.style.width = "";
+    }
+
+    function beginAmountTyping(amtEl, amtLeft) {
+      amtEl.classList.remove("is-amt-ghost");
+      amtEl.textContent = "";
+      amtEl.style.right = "auto";
+      amtEl.style.left = amtLeft + "px";
+      amtEl.style.width = "auto";
+    }
+
+    function drawLeaderForLi(li) {
+      const name = li.querySelector(".name");
+      const amt = li.querySelector(".amt");
+      if (!name || !amt) return;
+      let lead = li.querySelector(".lead");
+      if (!lead) {
+        lead = document.createElement("span");
+        lead.className = "lead";
+        li.appendChild(lead);
+      }
+      const liR = li.getBoundingClientRect();
+      const scale = li.offsetWidth ? liR.width / li.offsetWidth : 1;
+      const range = document.createRange();
+      range.selectNodeContents(name);
+      const rects = range.getClientRects();
+      if (!rects.length || !scale) { lead.style.display = "none"; return; }
+      const last = rects[rects.length - 1];
+      const amtR = amt.getBoundingClientRect();
+      const left = (last.right - liR.left) / scale + 6;
+      const right = (amtR.left - liR.left) / scale - 6;
+      const top = (last.bottom - liR.top) / scale - 5;
+      if (right - left < 4) { lead.style.display = "none"; return; }
+      lead.style.display = "block";
+      lead.style.left = left + "px";
+      lead.style.width = (right - left) + "px";
+      lead.style.top = top + "px";
+    }
+
+    function drawLeaders() {
+      const list = el("ing-list");
+      if (!list) return;
+      list.querySelectorAll("li").forEach(drawLeaderForLi);
+    }
+
+    function prefersReducedMotion() {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    async function typeSmooth(textEl, text, isActive) {
+      if (prefersReducedMotion()) {
+        textEl.textContent = text;
+        return isActive();
+      }
+
+      const msPerChar = 1000 / RECEIPT_CHARS_PER_SEC;
+      textEl.textContent = "";
+      let count = 0;
+      let last = performance.now();
+      let carry = 0;
+
+      return new Promise((resolve) => {
+        function tick(now) {
+          if (!isActive()) {
+            resolve(false);
+            return;
+          }
+
+          carry += now - last;
+          last = now;
+
+          while (carry >= msPerChar && count < text.length) {
+            carry -= msPerChar;
+            count++;
+            textEl.textContent = text.slice(0, count);
+          }
+
+          if (count < text.length) {
+            requestAnimationFrame(tick);
+            return;
+          }
+
+          textEl.textContent = text;
+          resolve(true);
+        }
+
+        requestAnimationFrame(tick);
+      });
+    }
+
+    async function typeReceiptSmooth(textEl, text, gen) {
+      return typeSmooth(textEl, text, () => gen === typewriterGen);
+    }
+
+    async function growReceiptLeader(leadEl, targetWidth, gen) {
+      if (targetWidth <= 4) return gen === typewriterGen;
+      if (prefersReducedMotion()) {
+        leadEl.style.display = "block";
+        leadEl.style.width = targetWidth + "px";
+        return gen === typewriterGen;
+      }
+
+      leadEl.style.display = "block";
+      leadEl.style.width = "0px";
+      const duration = Math.min(RECEIPT_DOT_MAX_MS, Math.max(13, targetWidth * RECEIPT_DOT_MS));
+      const start = performance.now();
+
+      return new Promise((resolve) => {
+        function tick(now) {
+          if (gen !== typewriterGen) {
+            resolve(false);
+            return;
+          }
+          const t = Math.min((now - start) / duration, 1);
+          leadEl.style.width = (targetWidth * t).toFixed(1) + "px";
+          if (t < 1) {
+            requestAnimationFrame(tick);
+            return;
+          }
+          leadEl.style.width = targetWidth + "px";
+          resolve(true);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function finishReceiptPrint(containerEl, optEl, card) {
+      containerEl.classList.remove("is-typing");
+      optEl.classList.remove("is-receipt-print");
+      if (card) card.classList.remove("is-receipt-print");
+    }
+
+    async function typeRowLine(row, gen) {
+      const { li, name, amt, amtLeft } = row;
+      const { nameEl, leadEl, amtEl } = initPrintRow(row);
+
+      li.classList.add("is-cursor-name");
+      if (!(await typeReceiptSmooth(nameEl, name, gen))) return false;
+      li.classList.remove("is-cursor-name");
+
+      drawLeaderForLi(li);
+      const targetLeadWidth = leadEl.style.display !== "none"
+        ? parseFloat(leadEl.style.width) || 0
+        : 0;
+      if (targetLeadWidth > 4) {
+        leadEl.style.width = "0px";
+        if (!(await growReceiptLeader(leadEl, targetLeadWidth, gen))) return false;
+      }
+
+      beginAmountTyping(amtEl, amtLeft);
+      li.classList.add("is-cursor-amt");
+      if (!(await typeReceiptSmooth(amtEl, amt, gen))) return false;
+      li.classList.remove("is-cursor-amt");
+
+      markRowSettled(li);
+      await waitMs(RECEIPT_LINE_FEED_MS);
+      return gen === typewriterGen;
+    }
+
+    async function typeOptionalPart(part, gen) {
+      part.el.classList.add("is-printing");
+      if (!(await typeReceiptSmooth(part.el, part.text, gen))) return false;
+      part.el.classList.remove("is-printing");
+      await waitMs(RECEIPT_LINE_FEED_MS * 0.5);
+      return gen === typewriterGen;
+    }
+
+    async function typewriterList(lines, containerEl, optItems, optEl, gen) {
+      const card = el("card");
+      containerEl.style.visibility = "hidden";
+      optEl.style.visibility = "hidden";
+      buildRecipeDOM(lines, optItems, containerEl, optEl);
+      const rows = measureIngredientRows(containerEl);
+      const optParts = prepareOptionalTypewriter(optEl);
+
+      if (prefersReducedMotion()) {
+        rows.forEach((row) => {
+          row.li.innerHTML = `<span class="name">${row.name}</span> <span class="amt">${row.amt}</span>`;
+          drawLeaderForLi(row.li);
+          row.li.classList.add("is-settled");
+        });
+        optParts.forEach((part) => { part.el.textContent = part.text; });
+        containerEl.style.visibility = "";
+        optEl.style.visibility = "";
+        return;
+      }
+
+      rows.forEach((row) => {
+        row.li.classList.remove("is-settled", "is-printing", "is-cursor-name", "is-cursor-amt");
+        row.li.style.minHeight = row.minHeight + "px";
+        row.li.innerHTML = `<span class="name"></span><span class="lead"></span><span class="amt"></span>`;
+      });
+
+      containerEl.style.visibility = "";
+      optEl.style.visibility = "hidden";
+      containerEl.classList.add("is-typing");
+      card.classList.add("is-receipt-print");
+
+      await waitMs(RECEIPT_START_MS);
+      if (gen !== typewriterGen) return;
+
+      for (const row of rows) {
+        if (gen !== typewriterGen) return;
+        if (!(await typeRowLine(row, gen))) return;
+      }
+
+      if (gen !== typewriterGen) return;
+      finishReceiptPrint(containerEl, optEl, card);
+
+      await waitMs(RECEIPT_SECTION_MS);
+      if (gen !== typewriterGen) return;
+
+      optEl.style.visibility = "";
+      optEl.classList.add("is-receipt-print");
+      for (const part of optParts) {
+        if (gen !== typewriterGen) return;
+        if (!(await typeOptionalPart(part, gen))) return;
+      }
+      optEl.classList.remove("is-receipt-print");
+    }
+
+    function startTypewriter(lines, optItems) {
+      typewriterGen++;
+      const gen = typewriterGen;
+      const listEl = el("ing-list");
+      const optEl = el("optional");
+      return typewriterList(lines, listEl, optItems, optEl, gen);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawLeaders);
+    }
+
+    function syncLandingTapToYear2000() {
+      const ref = document.querySelector('#years .year[data-year="2000"]');
+      const tap = el("landing-tap");
+      if (!tap) return;
+      if (!ref || reflow.matches) {
+        tap.style.width = "";
+        tap.style.height = "";
+        tap.style.minWidth = "";
+        return;
+      }
+      tap.style.boxSizing = "border-box";
+      tap.style.width = `${ref.offsetWidth}px`;
+      tap.style.height = `${ref.offsetHeight}px`;
+      tap.style.minWidth = "";
+    }
+
+    // On wide screens, scale the exact 1920x1080 frame to fit the viewport.
+    // On narrow screens the CSS reflow takes over, so we clear the transform.
+    const frame = el("frame");
+    const reflow = window.matchMedia("(max-width: 900px)");
+    function fit() {
+      if (reflow.matches) {
+        frame.style.transform = "none";
+        return;
+      }
+      const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      frame.style.transform = `translate(-50%, -50%) scale(${s})`;
+    }
+    window.addEventListener("resize", () => { fit(); drawLeaders(); syncLandingTapToYear2000(); });
+    reflow.addEventListener("change", () => { fit(); drawLeaders(); syncLandingTapToYear2000(); });
+    fit();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncLandingTapToYear2000);
+    } else {
+      syncLandingTapToYear2000();
+    }
+    bindIdleReset();
+    render({ deferReveal: true });
+    runLandingSequence();
+  </script>
+</body>
+</html>
